@@ -1,123 +1,75 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101216">
-<meta name="description" content="MAROUA BET - Bureau d'études techniques">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="description" content="MAROUA BET - outils de calcul et métrés de bâtiment">
 <link rel="manifest" href="manifest.webmanifest">
-<title>MAROUA BET | Engineering Workspace</title>
+<title>MAROUA BET — Bureau d'études</title>
 <style>
-:root{--bg:#0c0e12;--panel:#151922;--panel2:#1c222d;--line:#2a3240;--gold:#d9b66d;--gold2:#f0d69b;--text:#f4f5f7;--muted:#a3acba;--green:#69c49a;--red:#ed8b8b;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#252b38 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding:18px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 22px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,var(--gold2),#9b7535);color:#171717;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 8px 28px #d9b66d24}
-.brand h1{font-size:20px;letter-spacing:1.5px;margin:0;color:var(--gold2)}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.4px}
-.top-actions{display:flex;gap:8px;align-items:center}.select,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 12px}.btn.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:750}.btn:hover{filter:brightness(1.12)}
-.hero{padding:26px 0 20px;display:flex;justify-content:space-between;gap:20px;align-items:end}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:7px 0}.hero p{color:var(--muted);margin:0;max-width:620px}
-.status{border:1px solid #3a4c43;background:#17231e;color:#9fe0bd;padding:8px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 22px}.stat,.card{background:linear-gradient(160deg,#191f29,#12161e);border:1px solid var(--line);border-radius:var(--radius);padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px;color:var(--gold2)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-head h3{margin:0;font-size:17px}.section-head small{color:var(--muted)}
-.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--text);min-height:128px;transition:.15s}.module:hover{border-color:var(--gold);transform:translateY(-2px)}.module .ico{font-size:23px;color:var(--gold2)}.module b{display:block;margin:9px 0 3px}.module small{color:var(--muted);font-size:12px}
-.workspace{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.card h3{margin:0 0 5px}.card p{color:var(--muted);font-size:13px;margin:0 0 14px}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;background:#0e1218;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}
-.result{background:#0d1512;border:1px solid #315443;border-radius:13px;padding:13px;margin-top:12px}.result strong{font-size:23px;color:#a6e3bf}.result small{display:block;color:var(--muted)}
-.projects{display:grid;gap:8px}.project{padding:11px 12px;background:#10151d;border:1px solid var(--line);border-radius:12px;display:flex;justify-content:space-between;gap:12px}.project small{color:var(--muted)}
-.note{margin:20px 0 5px;border-left:3px solid var(--gold);padding:10px 13px;background:#171912;color:#d7d0bd;border-radius:0 10px 10px 0;font-size:12px}
-footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0;color:#7f8998;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-[dir=rtl] body{text-align:right}[dir=rtl] .note{border-left:0;border-right:3px solid var(--gold);border-radius:10px 0 0 10px}
-[hidden]{display:none!important}
-@media(max-width:850px){.modules{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
-@media(max-width:520px){.app{padding:13px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.hero{align-items:start;flex-direction:column}.modules{gap:8px}.module{min-height:118px;padding:13px}.field-grid{grid-template-columns:1fr}.top-actions{gap:5px}.select,.btn{padding:8px 9px;font-size:12px}}
-</style>
-</head>
+:root{--bg:#0b0b0d;--panel:#151519;--panel2:#1d1d23;--gold:#d8b45a;--gold2:#f1d58b;--txt:#f4f1e8;--muted:#aaa6a0;--line:#34343b;--ok:#6ed6a0;--warn:#ffcc70}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302719 0,transparent 32%),var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
+header{padding:20px 16px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0df2;backdrop-filter:blur(12px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:20px;box-shadow:0 0 24px #d8b45a22}
+h1{font-size:19px;margin:0;letter-spacing:1.4px}header small{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.lang{background:var(--panel2);border:1px solid var(--line);color:var(--gold2);padding:8px;border-radius:9px}
+main{max-width:1100px;margin:auto;padding:16px}.hero{padding:20px;border:1px solid #5a4928;border-radius:18px;background:linear-gradient(135deg,#241e13,#151519 65%);margin-bottom:16px}.hero h2{margin:0 0 7px;color:var(--gold2);font-size:22px}.hero p{margin:0;color:#c8c1b4;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;text-align:left;color:var(--txt);min-height:94px;cursor:pointer}.tile b{display:block;color:var(--gold2);margin-bottom:7px}.tile span{font-size:12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.panel h3{margin:0 0 13px;color:var(--gold2)}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#0e0e11;border:1px solid #42424a;color:var(--txt);border-radius:9px;padding:11px;font-size:15px}.field input:focus,.field select:focus{outline:1px solid var(--gold)}
+button,.btn{background:var(--gold);color:#17130a;border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;margin:5px 5px 5px 0}.secondary{background:#29282a;color:var(--gold2);border:1px solid #51452c}.danger{background:#472525;color:#ffdada}.result{background:#101b16;border:1px solid #28543e;border-radius:12px;padding:13px;margin-top:12px;line-height:1.8}.notice{background:#2b2417;border:1px solid #66502a;color:#f1dba7;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;margin:12px 0}
+.hidden{display:none!important}.muted{color:var(--muted)}.big{font-size:24px;color:var(--gold2);font-weight:850}.list{display:grid;gap:8px}.project{padding:12px;background:#101014;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+footer{text-align:center;color:#777;padding:24px;font-size:12px}.tag{font-size:11px;color:var(--gold);border:1px solid #6d572b;padding:3px 7px;border-radius:20px}
+@media(min-width:700px){main{padding:24px}.hero{padding:28px}.hero h2{font-size:28px}}
+</style></head>
 <body>
-<div class="app">
-<header>
-  <div class="brand"><div class="logo">M</div><div><h1>MAROUA BET</h1><small>ENGINEERING · STRUCTURE · ESTIMATION</small></div></div>
-  <div class="top-actions">
-    <select id="lang" class="select" aria-label="Language"><option value="fr">FR</option><option value="ar">العربية</option><option value="en">EN</option></select>
-    <button class="btn" id="installBtn" hidden>Installer</button>
-  </div>
-</header>
-<section class="hero">
-  <div><div class="eyebrow" data-i18n="eyebrow">ESPACE DE TRAVAIL</div><h2 data-i18n="welcome">Votre bureau d'études, partout.</h2><p data-i18n="intro">Centralisez vos projets, préparez vos métrés et accédez aux outils de calcul de structure.</p></div>
-  <div class="status">● <span data-i18n="local">Version 1 · Données sur cet appareil</span></div>
-</section>
-<section class="stats">
-  <div class="stat"><span data-i18n="projects">Projets enregistrés</span><strong id="projectCount">0</strong></div>
-  <div class="stat"><span data-i18n="volume">Volume béton calculé</span><strong id="totalVolume">0.00 m³</strong></div>
-  <div class="stat"><span data-i18n="version">Version</span><strong>1.0.0</strong></div>
-</section>
-<div class="section-head"><h3 data-i18n="modules">Modules de travail</h3><small data-i18n="selectModule">Sélectionnez un module</small></div>
-<section class="modules">
-  <button class="module" data-target="metre"><span class="ico">▦</span><b data-i18n="metre">Métré béton</b><small data-i18n="metreDesc">Volumes et quantités</small></button>
-  <button class="module" data-target="price"><span class="ico">◈</span><b data-i18n="price">Étude de prix</b><small data-i18n="priceDesc">Estimation en MAD</small></button>
-  <button class="module" data-target="projects"><span class="ico">⌂</span><b data-i18n="projectMgmt">Gestion des projets</b><small data-i18n="projectDesc">Créer et suivre</small></button>
-  <button class="module" data-target="future"><span class="ico">⌗</span><b data-i18n="structure">Calcul de structure</b><small data-i18n="structureDesc">Module en préparation</small></button>
-  <button class="module" data-target="future"><span class="ico">▤</span><b data-i18n="reinforcement">Ferraillage</b><small data-i18n="reinforcementDesc">Plans et détails</small></button>
-  <button class="module" data-target="future"><span class="ico">◇</span><b data-i18n="model3d">Modélisation 3D</b><small data-i18n="modelDesc">Maquette structurelle</small></button>
-  <button class="module" data-target="future"><span class="ico">▧</span><b data-i18n="reports">Rapports</b><small data-i18n="reportsDesc">Exports et dossiers</small></button>
-  <button class="module" data-target="future"><span class="ico">⚙</span><b data-i18n="settings">Paramètres BET</b><small data-i18n="settingsDesc">Unités et normes</small></button>
-</section>
-<section class="workspace">
-  <div class="card" id="metre">
-    <h3 data-i18n="concreteCalc">Calculateur de volume béton</h3><p data-i18n="concreteHelp">Saisissez les dimensions en mètres. Le résultat est indicatif.</p>
-    <div class="field-grid">
-      <div class="field"><label data-i18n="length">Longueur (m)</label><input id="length" type="number" min="0" step="0.01" value="5"></div>
-      <div class="field"><label data-i18n="width">Largeur (m)</label><input id="width" type="number" min="0" step="0.01" value="4"></div>
-      <div class="field"><label data-i18n="thickness">Épaisseur / hauteur (m)</label><input id="thickness" type="number" min="0" step="0.01" value="0.15"></div>
-      <div class="field"><label data-i18n="waste">Majoration (%)</label><input id="waste" type="number" min="0" max="100" step="1" value="5"></div>
-    </div>
-    <div class="result"><small data-i18n="estimatedVolume">Volume estimé avec majoration</small><strong id="volumeResult">3.150 m³</strong></div>
-    <button class="btn primary" id="saveCalc" style="margin-top:12px" data-i18n="saveCalc">Enregistrer le calcul</button>
-  </div>
-  <div class="card" id="price">
-    <h3 data-i18n="priceCalc">Estimation simple du béton</h3><p data-i18n="priceHelp">Estimation budgétaire à partir du volume et du prix unitaire saisi.</p>
-    <div class="field-grid">
-      <div class="field"><label data-i18n="qty">Quantité (m³)</label><input id="priceQty" type="number" min="0" step="0.01" value="3.15"></div>
-      <div class="field"><label data-i18n="unitPrice">Prix unitaire (DH/m³)</label><input id="unitPrice" type="number" min="0" step="10" value="1200"></div>
-    </div>
-    <div class="result"><small data-i18n="estimatedCost">Coût estimatif</small><strong id="costResult">3 780,00 DH</strong></div>
-  </div>
-  <div class="card" id="projects">
-    <h3 data-i18n="myProjects">Mes projets</h3><p data-i18n="projectHelp">Créez un dossier de projet local pour commencer.</p>
-    <div class="field"><label data-i18n="projectName">Nom du projet</label><input id="projectName" placeholder="Ex. Villa R+1"></div>
-    <div class="field" style="margin-top:10px"><label data-i18n="projectType">Type de projet</label><select id="projectType"><option>Villa / Maison</option><option>Immeuble</option><option>Bâtiment industriel</option><option>Autre</option></select></div>
-    <button class="btn primary" id="addProject" style="margin-top:12px" data-i18n="addProject">Créer le projet</button>
-    <div class="projects" id="projectList" style="margin-top:12px"></div>
-  </div>
-  <div class="card" id="future">
-    <h3 data-i18n="nextModules">Prochains modules</h3>
-    <p data-i18n="nextHelp">Les modules de calcul réglementaire, ferraillage, plans et 3D seront développés après validation de cette base.</p>
-    <ul style="color:var(--muted);padding-inline-start:20px;margin-bottom:0"><li>Descente de charges</li><li>Dimensionnement BA selon normes sélectionnées</li><li>Plans de coffrage et ferraillage</li><li>Maquette 3D et quantitatifs détaillés</li></ul>
-  </div>
-</section>
-<div class="note" data-i18n="safety">Important : cette version est un prototype de gestion et de métré. Elle ne réalise pas encore le dimensionnement réglementaire d'une structure et ne doit pas servir à valider des plans d'exécution.</div>
-<footer><span>© MAROUA BET · BUILDING ENGINEERING</span><span data-i18n="footer">Prototype V1 · Fonctionne sur Android, Web et PC</span></footer>
+<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V2</small></div></div><select class="lang" id="language" aria-label="Language"><option value="fr">FR</option><option value="ar">العربية</option><option value="en">EN</option></select></div></header>
+<main>
+<section class="hero"><h2 id="welcome">Votre assistant de métrés et de calcul</h2><p id="intro">Un espace simple pour préparer vos quantités, estimations et vérifications préliminaires. Créez un projet et conservez vos résultats sur cet appareil.</p></section>
+<div class="grid">
+<button class="tile" onclick="show('projects')"><b>📁 Projets</b><span>Créer et retrouver vos dossiers</span></button>
+<button class="tile" onclick="show('concrete')"><b>▰ Volume béton</b><span>Dalles, poutres, poteaux</span></button>
+<button class="tile" onclick="show('slab')"><b>▤ Dalle</b><span>Pré-dimensionnement indicatif</span></button>
+<button class="tile" onclick="show('beam')"><b>━ Poutre</b><span>Moment et acier théorique</span></button>
+<button class="tile" onclick="show('metre')"><b>📐 Métré</b><span>Béton, coffrage, acier</span></button>
+<button class="tile" onclick="show('devis')"><b>💰 Devis</b><span>Estimation en MAD</span></button>
+<button class="tile" onclick="show('report')"><b>📄 Rapport</b><span>Imprimer / PDF</span></button>
+<button class="tile" onclick="show('settings')"><b>⚙ Paramètres</b><span>Normes et matériaux</span></button>
 </div>
+
+<section id="projects" class="panel hidden"><h3>📁 Gestion des projets</h3><div class="row"><div class="field"><label>Nom du projet</label><input id="pname" placeholder="Ex. Villa R+2"></div><div class="field"><label>Ville / chantier</label><input id="pcity" placeholder="Casablanca"></div><div class="field"><label>Client</label><input id="pclient" placeholder="Nom du client"></div></div><button onclick="addProject()">＋ Créer le projet</button><div id="projectList" class="list"></div><p class="muted">Les projets sont conservés dans le stockage local de ce navigateur/appareil.</p></section>
+
+<section id="concrete" class="panel hidden"><h3>▰ Calcul du volume de béton</h3><div class="row"><div class="field"><label>Élément</label><select id="ctype"><option value="slab">Dalle</option><option value="beam">Poutre</option><option value="column">Poteau</option><option value="footing">Semelle</option></select></div><div class="field"><label>Longueur (m)</label><input id="cl" type="number" step=".01" value="5"></div><div class="field"><label>Largeur (m)</label><input id="cw" type="number" step=".01" value="4"></div><div class="field"><label>Épaisseur / hauteur (m)</label><input id="ch" type="number" step=".01" value=".15"></div><div class="field"><label>Nombre d'éléments</label><input id="cn" type="number" min="1" value="1"></div></div><button onclick="calcConcrete()">Calculer le volume</button><div id="concreteResult" class="result hidden"></div></section>
+
+<section id="slab" class="panel hidden"><h3>▤ Dalle — vérification préliminaire</h3><div class="row"><div class="field"><label>Portée courte L (m)</label><input id="sL" type="number" value="4" step=".1"></div><div class="field"><label>Type d'appui</label><select id="stype"><option value="simple">Simple (L/20)</option><option value="continuous">Continue (L/28)</option><option value="cantilever">Console (L/10)</option></select></div><div class="field"><label>Épaisseur existante (cm, facultatif)</label><input id="sth" type="number" placeholder="laisser vide"></div></div><button onclick="calcSlab()">Estimer l'épaisseur indicative</button><div id="slabResult" class="result hidden"></div><div class="notice">Résultat de pré-dimensionnement uniquement. Il ne vérifie ni flèche, ni poinçonnement, ni vibration, ni feu, ni combinaisons réglementaires. Ne pas utiliser comme plan d'exécution.</div></section>
+
+<section id="beam" class="panel hidden"><h3>━ Poutre — calcul théorique simplifié</h3><div class="row"><div class="field"><label>Portée L (m)</label><input id="bL" type="number" value="5" step=".1"></div><div class="field"><label>Charge uniformément répartie q (kN/m)</label><input id="bq" type="number" value="20" step=".1"></div><div class="field"><label>Largeur b (cm)</label><input id="bb" type="number" value="25"></div><div class="field"><label>Hauteur totale h (cm)</label><input id="bh" type="number" value="50"></div><div class="field"><label>fyk acier (MPa)</label><input id="bfyk" type="number" value="500"></div><div class="field"><label>Enrobage + étrier + ½ barre (cm)</label><input id="bc" type="number" value="5"></div></div><button onclick="calcBeam()">Calculer estimation</button><div id="beamResult" class="result hidden"></div><div class="notice">Modèle : poutre simplement appuyée, charge uniformément répartie, M = qL²/8, z ≈ 0,9d et As = M/(0,87 fyk z). Charge et dimensions doivent être justifiées. Ce calcul ne constitue pas un dimensionnement Eurocode 2 complet : pas de vérification effort tranchant, flèche, fissuration, ancrage, feu, séisme ou combinaisons.</div></section>
+
+<section id="metre" class="panel hidden"><h3>📐 Métré rapide</h3><div class="row"><div class="field"><label>Volume béton (m³)</label><input id="mv" type="number" value="1"></div><div class="field"><label>Surface coffrage (m²)</label><input id="mf" type="number" value="10"></div><div class="field"><label>Acier (kg)</label><input id="ms" type="number" value="100"></div><div class="field"><label>Pertes béton (%)</label><input id="mloss" type="number" value="5"></div></div><button onclick="calcMetre()">Calculer le métré</button><div id="metreResult" class="result hidden"></div></section>
+
+<section id="devis" class="panel hidden"><h3>💰 Estimation de coût (MAD)</h3><div class="row"><div class="field"><label>Béton (MAD/m³)</label><input id="priceC" type="number" value="1100"></div><div class="field"><label>Coffrage (MAD/m²)</label><input id="priceF" type="number" value="120"></div><div class="field"><label>Acier (MAD/kg)</label><input id="priceS" type="number" value="12"></div><div class="field"><label>Volume béton (m³)</label><input id="qtyC" type="number" value="1"></div><div class="field"><label>Coffrage (m²)</label><input id="qtyF" type="number" value="10"></div><div class="field"><label>Acier (kg)</label><input id="qtyS" type="number" value="100"></div></div><button onclick="calcQuote()">Calculer le devis</button><div id="quoteResult" class="result hidden"></div><p class="muted">Prix modifiables : renseignez les prix réels de votre région et la date de consultation.</p></section>
+
+<section id="report" class="panel hidden"><h3>📄 Rapport de calcul</h3><p class="muted">Le rapport reprend les résultats calculés dans cette session.</p><div id="reportContent">Aucun résultat pour le moment.</div><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></section>
+
+<section id="settings" class="panel hidden"><h3>⚙ Paramètres du projet</h3><div class="row"><div class="field"><label>Pays</label><select id="country"><option>Maroc</option><option>France</option><option>Autre</option></select></div><div class="field"><label>Référentiel à étudier</label><select id="code"><option>Eurocode 2 + Annexe Nationale applicable</option><option>Règlement local à préciser</option><option>Étude pédagogique (sans conformité)</option></select></div><div class="field"><label>Béton fck (MPa)</label><input type="number" id="fck" value="25"></div><div class="field"><label>Acier fyk (MPa)</label><input type="number" id="fyk" value="500"></div><div class="field"><label>Devise</label><select id="currency"><option>MAD</option><option>EUR</option></select></div></div><button onclick="saveSettings()">Enregistrer</button><div id="settingsMsg" class="muted"></div><div class="notice">Le choix d'un référentiel dans les paramètres ne signifie pas que l'application est certifiée conforme. Les annexes nationales, charges, séisme (notamment RPS au Maroc), sol, durabilité et règles locales doivent être confirmés par un ingénieur qualifié.</div></section>
+</main><footer>MAROUA BET · THE BUILDING CALCULATION STUDIO · V2<br>Prototype de travail — validation par ingénieur obligatoire avant toute utilisation réelle.</footer>
 <script>
-const $=id=>document.getElementById(id);
-const dict={
-fr:{eyebrow:"ESPACE DE TRAVAIL",welcome:"Votre bureau d'études, partout.",intro:"Centralisez vos projets, préparez vos métrés et accédez aux outils de calcul de structure.",local:"Version 1 · Données sur cet appareil",projects:"Projets enregistrés",volume:"Volume béton calculé",version:"Version",modules:"Modules de travail",selectModule:"Sélectionnez un module",metre:"Métré béton",metreDesc:"Volumes et quantités",price:"Étude de prix",priceDesc:"Estimation en MAD",projectMgmt:"Gestion des projets",projectDesc:"Créer et suivre",structure:"Calcul de structure",structureDesc:"Module en préparation",reinforcement:"Ferraillage",reinforcementDesc:"Plans et détails",model3d:"Modélisation 3D",modelDesc:"Maquette structurelle",reports:"Rapports",reportsDesc:"Exports et dossiers",settings:"Paramètres BET",settingsDesc:"Unités et normes",concreteCalc:"Calculateur de volume béton",concreteHelp:"Saisissez les dimensions en mètres. Le résultat est indicatif.",length:"Longueur (m)",width:"Largeur (m)",thickness:"Épaisseur / hauteur (m)",waste:"Majoration (%)",estimatedVolume:"Volume estimé avec majoration",saveCalc:"Enregistrer le calcul",priceCalc:"Estimation simple du béton",priceHelp:"Estimation budgétaire à partir du volume et du prix unitaire saisi.",qty:"Quantité (m³)",unitPrice:"Prix unitaire (DH/m³)",estimatedCost:"Coût estimatif",myProjects:"Mes projets",projectHelp:"Créez un dossier de projet local pour commencer.",projectName:"Nom du projet",projectType:"Type de projet",addProject:"Créer le projet",nextModules:"Prochains modules",nextHelp:"Les modules de calcul réglementaire, ferraillage, plans et 3D seront développés après validation de cette base.",safety:"Important : cette version est un prototype de gestion et de métré. Elle ne réalise pas encore le dimensionnement réglementaire d'une structure et ne doit pas servir à valider des plans d'exécution.",footer:"Prototype V1 · Fonctionne sur Android, Web et PC",empty:"Aucun projet pour le moment.",created:"Projet créé.",saved:"Calcul enregistré dans le navigateur.",enterName:"Saisissez un nom de projet.",install:"Installer"},
-en:{eyebrow:"WORKSPACE",welcome:"Your engineering office, everywhere.",intro:"Centralize projects, prepare quantity takeoffs and access structural calculation tools.",local:"Version 1 · Data on this device",projects:"Saved projects",volume:"Calculated concrete volume",version:"Version",modules:"Work modules",selectModule:"Choose a module",metre:"Concrete takeoff",metreDesc:"Volumes and quantities",price:"Cost estimate",priceDesc:"Estimate in MAD",projectMgmt:"Project management",projectDesc:"Create and track",structure:"Structural calculation",structureDesc:"In preparation",reinforcement:"Reinforcement",reinforcementDesc:"Drawings and details",model3d:"3D modelling",modelDesc:"Structural model",reports:"Reports",reportsDesc:"Exports and files",settings:"BET settings",settingsDesc:"Units and standards",concreteCalc:"Concrete volume calculator",concreteHelp:"Enter dimensions in metres. Result is indicative.",length:"Length (m)",width:"Width (m)",thickness:"Thickness / height (m)",waste:"Allowance (%)",estimatedVolume:"Estimated volume including allowance",saveCalc:"Save calculation",priceCalc:"Simple concrete cost estimate",priceHelp:"Budget estimate using volume and entered unit price.",qty:"Quantity (m³)",unitPrice:"Unit price (MAD/m³)",estimatedCost:"Estimated cost",myProjects:"My projects",projectHelp:"Create a local project file to get started.",projectName:"Project name",projectType:"Project type",addProject:"Create project",nextModules:"Upcoming modules",nextHelp:"Code-based structural design, reinforcement, drawings and 3D modules will follow after this base is validated.",safety:"Important: this version is a project-management and quantity-takeoff prototype. It does not yet perform code-compliant structural design and must not be used to approve construction drawings.",footer:"Prototype V1 · Works on Android, Web and PC",empty:"No projects yet.",created:"Project created.",saved:"Calculation saved in this browser.",enterName:"Enter a project name.",install:"Install"},
-ar:{eyebrow:"مساحة العمل",welcome:"مكتب الدراسات الهندسية ديالك، فين ما كنت.",intro:"جمع المشاريع ديالك، حضّر حساب الكميات واستعمل أدوات الحساب الإنشائي.",local:"النسخة 1 · البيانات محفوظة على هاد الجهاز",projects:"المشاريع المسجلة",volume:"حجم الخرسانة المحسوب",version:"النسخة",modules:"وحدات العمل",selectModule:"اختار وحدة",metre:"حساب كميات الخرسانة",metreDesc:"الأحجام والكميات",price:"دراسة الأثمان",priceDesc:"تقدير بالدرهم",projectMgmt:"تسيير المشاريع",projectDesc:"إنشاء وتتبع",structure:"الحساب الإنشائي",structureDesc:"قيد التطوير",reinforcement:"تسليح الحديد",reinforcementDesc:"المخططات والتفاصيل",model3d:"النمذجة ثلاثية الأبعاد",modelDesc:"مجسم الهيكل",reports:"التقارير",reportsDesc:"تصدير الملفات",settings:"إعدادات BET",settingsDesc:"الوحدات والمعايير",concreteCalc:"حاسبة حجم الخرسانة",concreteHelp:"دخل الأبعاد بالمتر. النتيجة تقديرية.",length:"الطول (م)",width:"العرض (م)",thickness:"السماكة / الارتفاع (م)",waste:"نسبة الزيادة (%)",estimatedVolume:"الحجم التقديري مع الزيادة",saveCalc:"حفظ الحساب",priceCalc:"تقدير تكلفة الخرسانة",priceHelp:"تقدير الميزانية حسب الحجم والثمن للوحدة.",qty:"الكمية (م³)",unitPrice:"الثمن للوحدة (درهم/م³)",estimatedCost:"التكلفة التقديرية",myProjects:"المشاريع ديالي",projectHelp:"أنشئ ملف مشروع محلي باش تبدا.",projectName:"اسم المشروع",projectType:"نوع المشروع",addProject:"إنشاء المشروع",nextModules:"الوحدات القادمة",nextHelp:"غادي نطورو حسابات المعايير والتسليح والمخططات و3D من بعد ما نصادقو على هاد الأساس.",safety:"مهم: هادي نسخة أولية لتسيير المشاريع وحساب الكميات. ما كتقومش حاليا بالتصميم الإنشائي حسب المعايير وما خاصهاش تستعمل لاعتماد مخططات التنفيذ.",footer:"نسخة تجريبية 1 · كتخدم على Android وWeb وPC",empty:"ما كاين حتى مشروع حاليا.",created:"تم إنشاء المشروع.",saved:"تم حفظ الحساب في المتصفح.",enterName:"دخل اسم المشروع.",install:"تثبيت"}
-};
-function t(k){return (dict[$('lang').value]||dict.fr)[k]||k}
-function setLang(lang){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));$('installBtn').textContent=t('install')}
-$('lang').addEventListener('change',e=>setLang(e.target.value));
-function calc(){let l=+$('length').value||0,w=+$('width').value||0,h=+$('thickness').value||0,a=Math.max(0,+$('waste').value||0);let v=l*w*h*(1+a/100);$('volumeResult').textContent=v.toFixed(3)+' m³';$('priceQty').value=v.toFixed(3);$('totalVolume').textContent=v.toFixed(2)+' m³';cost()}
-['length','width','thickness','waste'].forEach(id=>$(id).addEventListener('input',calc));
-function cost(){let q=Math.max(0,+$('priceQty').value||0),p=Math.max(0,+$('unitPrice').value||0);$('costResult').textContent=(q*p).toLocaleString($('lang').value==='ar'?'ar-MA':'fr-MA',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH'}
-['priceQty','unitPrice'].forEach(id=>$(id).addEventListener('input',cost));
-let projects=JSON.parse(localStorage.getItem('marouaBetProjects')||'[]');
-function renderProjects(){ $('projectCount').textContent=projects.length; $('projectList').innerHTML=''; if(!projects.length){let s=document.createElement('small');s.textContent=t('empty');s.style.color='var(--muted)';$('projectList').append(s);return;} projects.forEach((p,i)=>{let d=document.createElement('div');d.className='project';let a=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');b.textContent=p.name;sm.textContent=p.type+' · '+p.date;a.append(b,document.createElement('br'),sm);let del=document.createElement('button');del.className='btn';del.textContent='×';del.title='Delete';del.onclick=()=>{projects.splice(i,1);localStorage.setItem('marouaBetProjects',JSON.stringify(projects));renderProjects()};d.append(a,del);$('projectList').append(d)})}
-$('addProject').onclick=()=>{let name=$('projectName').value.trim();if(!name){alert(t('enterName'));return;}projects.unshift({name,type:$('projectType').value,date:new Date().toLocaleDateString()});localStorage.setItem('marouaBetProjects',JSON.stringify(projects));$('projectName').value='';renderProjects();alert(t('created'))};
-$('saveCalc').onclick=()=>{let records=JSON.parse(localStorage.getItem('marouaBetCalcs')||'[]');records.push({date:new Date().toISOString(),length:+$('length').value,width:+$('width').value,height:+$('thickness').value,allowance:+$('waste').value,volume:$('volumeResult').textContent});localStorage.setItem('marouaBetCalcs',JSON.stringify(records));alert(t('saved'))};
-document.querySelectorAll('.module').forEach(b=>b.onclick=()=>{let el=$(b.dataset.target);el.scrollIntoView({behavior:'smooth',block:'center'});el.style.borderColor='var(--gold)';setTimeout(()=>el.style.borderColor='var(--line)',1000)});
-renderProjects();calc();setLang('fr');
-let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+const sections=['projects','concrete','slab','beam','metre','devis','report','settings'];let reports=[];
+function show(id){sections.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});if(id==='projects')renderProjects();if(id==='report')renderReport()}
+function val(id){return Number(document.getElementById(id).value)}
+function fmt(n,d=2){return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function output(id,html,title){let e=document.getElementById(id);e.innerHTML=html;e.classList.remove('hidden');reports.unshift({title,html,at:new Date().toLocaleString()});renderReport()}
+function calcConcrete(){let l=val('cl'),w=val('cw'),h=val('ch'),n=val('cn');if([l,w,h,n].some(x=>x<=0))return alert('Vérifiez les dimensions et le nombre.');let v=l*w*h*n;output('concreteResult',`Volume unitaire : <b>${fmt(l*w*h)} m³</b><br>Nombre : <b>${n}</b><br>Volume total : <span class="big">${fmt(v)} m³</span>`,'Volume béton')}
+function calcSlab(){let L=val('sL'),type=document.getElementById('stype').value,ratios={simple:20,continuous:28,cantilever:10};if(L<=0)return alert('Portée invalide');let cm=L*100/ratios[type],existing=val('sth');let html=`Épaisseur indicative L/${ratios[type]} : <span class="big">${fmt(cm,1)} cm</span>`;if(existing>0)html+=`<br>Épaisseur saisie : ${fmt(existing,1)} cm — ${existing>=cm?'supérieure ou égale':'inférieure'} à cette estimation.`;html+='<br><span class="muted">Règle empirique uniquement, à confirmer par calcul de flèche et vérifications complètes.</span>';output('slabResult',html,'Pré-dimensionnement dalle')}
+function calcBeam(){let L=val('bL'),q=val('bq'),b=val('bb'),h=val('bh'),fyk=val('bfyk'),c=val('bc');if([L,q,b,h,fyk].some(x=>x<=0)||c<0||h<=c)return alert('Vérifiez les valeurs saisies.');let M=q*L*L/8,d=(h-c)/100,z=.9*d,As=M*1e6/(.87*fyk*z*1000);let html=`Moment max. MEd (modèle simple) : <b>${fmt(M)} kN·m</b><br>Profondeur utile estimée d : <b>${fmt(d*100,1)} cm</b><br>Bras de levier supposé z=0,9d : <b>${fmt(z*100,1)} cm</b><br>Section d'acier théorique As : <span class="big">${fmt(As,0)} mm²</span><br><span class="muted">Section théorique seulement : ne choisissez pas les barres sur ce résultat isolé.</span>`;output('beamResult',html,'Estimation théorique poutre')}
+function calcMetre(){let v=val('mv'),f=val('mf'),s=val('ms'),loss=val('mloss');if([v,f,s,loss].some(x=>x<0))return alert('Valeurs négatives interdites');let html=`Béton avec pertes : <b>${fmt(v*(1+loss/100))} m³</b><br>Coffrage : <b>${fmt(f)} m²</b><br>Acier : <b>${fmt(s)} kg</b>`;output('metreResult',html,'Métré')}
+function calcQuote(){let c=val('priceC')*val('qtyC'),f=val('priceF')*val('qtyF'),s=val('priceS')*val('qtyS'),t=c+f+s;let html=`Béton : ${fmt(c)} MAD<br>Coffrage : ${fmt(f)} MAD<br>Acier : ${fmt(s)} MAD<hr>Total estimatif : <span class="big">${fmt(t)} MAD</span>`;output('quoteResult',html,'Devis estimatif')}
+function renderReport(){let e=document.getElementById('reportContent');e.innerHTML=reports.length?reports.map(r=>`<div class="project"><div><b>${r.title}</b><div class="muted">${r.at}</div><div>${r.html}</div></div></div>`).join(''):'Aucun résultat pour le moment.'}
+function addProject(){let name=document.getElementById('pname').value.trim();if(!name)return alert('Saisissez le nom du projet.');let a=JSON.parse(localStorage.getItem('mb_projects')||'[]');a.unshift({name,city:document.getElementById('pcity').value,client:document.getElementById('pclient').value,date:new Date().toLocaleDateString()});localStorage.setItem('mb_projects',JSON.stringify(a));document.getElementById('pname').value='';renderProjects()}
+function renderProjects(){let a=JSON.parse(localStorage.getItem('mb_projects')||'[]');document.getElementById('projectList').innerHTML=a.length?a.map((p,i)=>`<div class="project"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.city||'')} · ${esc(p.client||'')} · ${p.date}</div></div><button class="danger" onclick="deleteProject(${i})">Supprimer</button></div>`).join(''):'<p class="muted">Aucun projet enregistré.</p>'}
+function deleteProject(i){let a=JSON.parse(localStorage.getItem('mb_projects')||'[]');a.splice(i,1);localStorage.setItem('mb_projects',JSON.stringify(a));renderProjects()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveSettings(){localStorage.setItem('mb_settings',JSON.stringify({country:country.value,code:code.value,fck:fck.value,fyk:fyk.value,currency:currency.value}));settingsMsg.textContent='Paramètres enregistrés sur cet appareil.'}
+const translations={ar:{welcome:'مساعدك في حساب الكميات والحسابات الأولية',intro:'مساحة بسيطة لتحضير الكميات والتقديرات والتحققات الأولية. أنشئ مشروعاً واحتفظ بالنتائج على هذا الجهاز.'},en:{welcome:'Your quantity and preliminary calculation assistant',intro:'A simple workspace for quantities, estimates and preliminary checks. Create a project and keep results on this device.'},fr:{welcome:'Votre assistant de métrés et de calcul',intro:'Un espace simple pour préparer vos quantités, estimations et vérifications préliminaires. Créez un projet et conservez vos résultats sur cet appareil.'}};
+language.addEventListener('change',()=>{let t=translations[language.value];welcome.textContent=t.welcome;intro.textContent=t.intro;document.documentElement.lang=language.value;document.documentElement.dir=language.value==='ar'?'rtl':'ltr'});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderProjects();
+</script></body></html>

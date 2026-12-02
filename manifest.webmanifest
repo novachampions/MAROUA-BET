@@ -1,9 +1,10 @@
 {
-  "name": "MAROUA BET - Bureau d'Études Techniques",
+  "name": "MAROUA BET",
   "short_name": "MAROUA BET",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0c0e12",
-  "theme_color": "#101216",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "description": "Outils de métrés et calculs préliminaires de bâtiment",
   "icons": []
 }
