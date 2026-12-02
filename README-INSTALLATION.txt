@@ -1,19 +1,20 @@
-# MAROUA BET V2 — installation GitHub Pages
+MAROUA BET V3 — INSTALLATION GITHUB
 
-## Contenu
-- `index.html` : application web
-- `manifest.webmanifest` : installation PWA
-- `sw.js` : cache hors connexion
+1) Décompressez MAROUA_BET_V3_GITHUB.zip.
+2) Ouvrez le dépôt GitHub novachampions/MAROUA-BET.
+3) Remplacez les anciens fichiers index.html, manifest.webmanifest et sw.js par ceux du ZIP.
+4) Faites Commit changes.
+5) Attendez quelques minutes puis ouvrez https://novachampions.github.io/MAROUA-BET/
+6) Si l'ancienne version apparaît, ouvrez le site dans un onglet privé ou actualisez la page.
 
-## Mise en ligne sur GitHub
-1. Ouvrir le dépôt `novachampions/MAROUA-BET`.
-2. Appuyer sur **Add file** puis **Upload files**.
-3. Décompresser ce ZIP sur le téléphone avant l'envoi.
-4. Envoyer les trois fichiers à la racine du dépôt (pas dans un sous-dossier).
-5. Valider avec **Commit changes**.
-6. Dans Settings → Pages, vérifier que la publication utilise la branche `main` et le dossier `/ (root)`.
+NOUVEAUTÉS V3
+- Création et sélection de projets.
+- Sauvegarde des résultats de calcul dans le projet actif.
+- Historique par projet.
+- Suppression de projet avec confirmation.
+- Rapport du projet imprimable en PDF.
+- Export JSON d'une sauvegarde de projet.
 
-Adresse attendue : https://novachampions.github.io/MAROUA-BET/
-
-## Important — limites techniques
-Cette V2 est un prototype fonctionnel de métrés, devis et calculs préliminaires pédagogiques. Le calcul poutre utilise un modèle simplifié et la dalle une règle de pré-dimensionnement empirique. Ce n'est PAS un logiciel de dimensionnement réglementaire certifié et ne produit pas de plans de ferraillage exécutoires. Les charges, combinaisons, matériaux, sol, durabilité, feu, flèche, cisaillement, ancrages et séisme doivent être étudiés selon les normes et annexes applicables par un ingénieur qualifié. Les projets sont stockés localement dans le navigateur de l'appareil, sans synchronisation cloud.
+IMPORTANT
+Les données sont stockées localement sur l'appareil/navigateur. Elles ne sont pas synchronisées dans le cloud.
+Les calculs de dalle et poutre sont préliminaires et pédagogiques, pas un dimensionnement complet conforme à toutes les exigences réglementaires. Vérification obligatoire par un ingénieur qualifié avant tout usage de construction.
