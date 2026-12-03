@@ -1,17 +1,17 @@
-MAROUA BET V10.9 — PLANS 2D / ESQUISSE 3D
+MAROUA BET V11.0 — BIM PRO (première étape)
 
 Installation / mise à jour :
 1. Décompresser le ZIP dans un nouveau dossier.
 2. Ouvrir index.html dans le navigateur.
-3. Ouvrir la rubrique « Plans 2D / 3D ».
+3. Ouvrir « Plans 2D / Modélisation structurelle BIM ».
 
-Nouveautés V10.9 :
-- Saisie du repère et des dimensions d'un volume rectangulaire.
-- Génération d'une vue en plan 2D schématique avec dimensions.
-- Génération d'une projection isométrique 3D indicative.
-- Calcul de l'emprise au sol et du volume géométrique.
-- Enregistrement de l'esquisse dans l'historique du projet actif.
-- Export de la composition en SVG et impression / PDF.
+Nouveautés V11.0 :
+- Génération d’une ossature structurelle axonométrique multi-niveaux.
+- Réglage de l’emprise, hauteur d’étage, nombre de niveaux et travées.
+- Affichage indépendant des dalles, poutres et poteaux.
+- Sélection d’un élément pour afficher son repère et son type.
+- Enregistrement du modèle dans l’historique du projet actif.
+- Export SVG et impression / PDF.
+- Conservation des modules antérieurs de calcul, métré et devis.
 
-Limites : il s'agit d'une esquisse géométrique d'un volume rectangulaire unique. Elle ne produit pas de plans architecturaux ou structurels d'exécution et ne comporte pas les murs détaillés, ouvertures, niveaux, réseaux, calculs de structure ou vérifications réglementaires. Toute construction exige des plans et validations établis par les professionnels compétents.
-Les anciennes données de projets restent stockées localement sur l'appareil. Exportez régulièrement une sauvegarde JSON depuis la rubrique Rapport.
+Limites : cette première étape est un modèle géométrique conceptuel à projection fixe, pas un moteur BIM complet de type Revit/ArchiCAD. Elle ne gère pas encore les sections détaillées, fondations paramétriques, ouvertures, connexions, charges, ferraillages, IFC ou plans d’exécution. Les données ne remplacent pas les plans et validations d’un ingénieur qualifié. Les données des projets restent stockées localement sur l’appareil ; exportez régulièrement une sauvegarde JSON.
