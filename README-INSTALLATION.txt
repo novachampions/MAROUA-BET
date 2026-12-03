@@ -1,27 +1,20 @@
-MAROUA BET V7 — INSTALLATION GITHUB PAGES
+MAROUA BET V9.1 — MODULE POUTRE
 
+INSTALLATION
 1) Décompressez le ZIP.
-2) Ouvrez le dépôt GitHub : novachampions/MAROUA-BET.
-3) Remplacez les fichiers à la racine par ceux du ZIP :
-   - index.html
-   - manifest.webmanifest
-   - sw.js
-4) Validez (Commit changes).
-5) Ouvrez https://novachampions.github.io/MAROUA-BET/ et actualisez la page.
+2) Remplacez les fichiers du dépôt GitHub Pages par index.html, manifest.webmanifest et sw.js.
+3) Publiez les changements puis rechargez le site. Si l’ancienne version reste affichée, fermez puis rouvrez le site après actualisation.
 
-IMPORTANT — DONNÉES V5
-V7 conserve les clés de stockage local mb_v3_projects et mb_active pour retrouver les projets V5 sur le même navigateur et le même appareil. Ne videz pas les données du site et exportez vos projets JSON avant toute opération importante.
+NOUVEAUTÉS V9.1 — POUTRE
+- Trois types d’appui : poutre simplement appuyée, poutre continue et console.
+- Pour simplement appuyée sous charge uniformément répartie : estimation M = q × L² / 8.
+- Pour console encastrée-libre sous charge uniformément répartie : estimation M = q × L² / 2.
+- Pour poutre continue : saisie obligatoire de MEd issu d’une analyse structurelle adaptée ; aucun coefficient automatique générique n’est appliqué.
+- Contrôles de cohérence des entrées et présentation du résultat théorique As.
+- Conservation des modules et fonctions existants, dont Dalle V8.4, projets, volume béton, métré, devis, rapport et sauvegarde JSON.
 
-NOUVEAUTÉS V7
-- Profil de projet Maroc / France.
-- Langue préférée (français, arabe, anglais) enregistrée dans le dossier.
-- Devise automatique : MAD pour Maroc, EUR pour France.
-- Devis affiché dans la devise du projet.
-- Fonctions de V5 conservées : projets, béton, dalle, poutre, métré, devis, rapport PDF et sauvegarde JSON.
+LIMITES IMPORTANTES
+V9.1 reste un prototype de pré-estimation pédagogique. Les formules automatiques supposent une charge uniformément répartie sur toute la portée et les schémas d’appui indiqués. Le calcul d’As utilise un bras de levier approché z = 0,9d ; il ne constitue pas un dimensionnement EC2/RPS. Pour une poutre continue, MEd doit être obtenu par une analyse tenant compte des travées, appuis, charges et enveloppes de moments ; les moments positifs et négatifs doivent être vérifiés aux sections pertinentes.
+Aucun contrôle complet du cisaillement/étriers, flèche, fissuration, armatures minimales/maximales, ancrages/recouvrements, dispositions constructives, feu ou séisme n’est réalisé. La largeur b est affichée mais n’est pas utilisée dans cette estimation simplifiée de l’acier en flexion. Ne pas utiliser pour l’exécution sans étude et validation par un ingénieur structure qualifié selon les règles et annexes nationales applicables.
 
-LIMITES
-Le choix du pays et de la devise ne signifie pas que les calculs sont conformes aux normes marocaines ou françaises. Les modules de calcul restent des estimations simplifiées et préliminaires. Il manque des vérifications complètes (cisaillement, flèche, fissuration, poinçonnement, ancrage, feu, séisme, détails d'armatures, etc.). Validation par un ingénieur qualifié indispensable avant toute utilisation pour construire.
-Les projets sont enregistrés localement sur l'appareil et ne sont pas synchronisés dans le cloud.
-
-
-V7 : le module Dalle ajoute le calcul automatique des charges G + Q et du moment MEd, avec possibilité de saisie manuelle. Les coefficients de moment restent simplifiés et doivent être confirmés par l'analyse structurelle et l'annexe nationale. Validation par un ingénieur qualifié obligatoire.
+Les projets restent enregistrés localement sur l’appareil et ne sont pas synchronisés dans le cloud.
