@@ -1,16 +1,8 @@
-MAROUA BET V10.1
+MAROUA BET V10.2 — POTEAU PRO
 
-Contenu :
-- index.html : application Web/PWA
-- manifest.webmanifest : configuration PWA
-- sw.js : cache hors ligne version V10.1
+Base : V10.1.
+Ameliorations : bordereau detaille des armatures longitudinales et cadres, affichage des volumes et masses a 3 decimales, export CSV du bordereau et impression / PDF du quantitatif Poteau.
 
-Installation / mise à jour :
-1. Conservez une copie de sauvegarde des données depuis l'application (Export JSON).
-2. Remplacez les anciens fichiers par les fichiers de cette version sur votre hébergement.
-3. Rechargez l'application. Si l'ancienne version reste affichée, fermez-la puis rouvrez-la après la mise à jour du Service Worker.
+Mise a jour : sauvegardez les donnees JSON, conservez V10.1, puis remplacez les fichiers sur l'hebergement. Rechargez le site et verifiez la nouvelle version.
 
-Nouveauté V10.1 : module Ferraillage quantitatif pour estimer les longueurs et masses des barres longitudinales et cadres à partir des données saisies depuis des plans validés.
-
-Important : ce module ne dimensionne pas les armatures et ne constitue pas une vérification de sécurité. Les résultats des modules Dalle/Poutre et du quantitatif doivent être contrôlés par un ingénieur structure qualifié avant tout usage dans un projet réel.
-Données projets : stockage local sur l'appareil ; exportez régulièrement une sauvegarde JSON.
+Limites : outil de quantitatif uniquement. Il ne dimensionne pas les poteaux et ne verifie ni resistance, stabilite, flambement, interaction N-M, ancrage, recouvrement ou exigences sismiques. Les entrees doivent provenir de plans valides. Validation par un ingenieur structure obligatoire avant toute utilisation reelle. Donnees locales sur l'appareil ; exportez regulierement une sauvegarde JSON.
