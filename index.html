@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d"><meta name="description" content="MAROUA BET - gestion de projets, calculs préliminaires et quantitatif Poutre PRO">
-<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V11.3 BIM CONNECT</title>
+<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V11.4 BIM QUANTITIES LINK</title>
 <style>
 :root{--bg:#0b0b0d;--panel:#151519;--gold:#d8b45a;--gold2:#f1d58b;--txt:#f4f1e8;--muted:#aaa6a0;--line:#34343b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302719 0,transparent 32%),var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
@@ -183,7 +183,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <section id="metre" class="panel hidden"><h3>📐 Métré professionnel</h3>
 <p class="muted">Ajoutez les postes du projet, choisissez l’unité, saisissez la quantité et la marge de perte propre à chaque poste.</p>
 <div id="metreLines" class="metre-lines"></div>
-<div class="row no-print" style="margin-top:10px"><button type="button" class="secondary" onclick="addMetreLine()">＋ Ajouter un poste</button><button type="button" onclick="calcMetre()">Calculer et enregistrer</button><button type="button" class="secondary" onclick="exportMetreCSV()">Exporter CSV</button><button type="button" class="secondary" onclick="printMetre()">Imprimer / PDF</button></div>
+<div class="row no-print" style="margin-top:10px"><button type="button" class="secondary" onclick="importCalculatedQuantitiesToMetre()">↳ Importer les quantités calculées</button><button type="button" class="secondary" onclick="addMetreLine()">＋ Ajouter un poste</button><button type="button" onclick="calcMetre()">Calculer et enregistrer</button><button type="button" class="secondary" onclick="exportMetreCSV()">Exporter CSV</button><button type="button" class="secondary" onclick="printMetre()">Imprimer / PDF</button></div>
 <div id="metreResult" class="result hidden"></div>
 <div class="notice">Le métré est un outil de quantification. Les pertes sont appliquées séparément à chaque poste. Les quantités doivent être vérifiées à partir des plans et des méthodes du chantier.</div></section>
 <section id="quote" class="panel hidden"><h3>💰 Devis & Économie professionnel (<span id="currencyTitle">MAD</span>)</h3>
@@ -194,7 +194,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <div class="row no-print" style="margin-top:10px"><button onclick="calcQuote()">Calculer et enregistrer</button><button class="secondary" onclick="exportQuoteCSV()">Exporter CSV</button><button class="secondary" onclick="printQuote()">Imprimer / PDF</button></div>
 <div id="quoteResult" class="result hidden"></div>
 <div class="notice">Devis indicatif uniquement : vérifiez les quantités, prix, taxes, conditions contractuelles, transport, main-d’œuvre, frais de chantier et exigences fiscales applicables. Les montants ne constituent ni une offre commerciale ni un engagement de prix.</div></section>
-<section id="plans" class="panel hidden"><h3>🏗️ Plans 2D & Modélisation structurelle BIM — V11.3 BIM CONNECT</h3>
+<section id="plans" class="panel hidden"><h3>🏗️ Plans 2D & Modélisation structurelle BIM — V11.4 BIM QUANTITIES LINK</h3>
 <p class="muted">Première étape du mode BIM : génération d’une ossature en béton armé avec niveaux, poteaux, poutres et dalles. Modèle conceptuel modifiable, non destiné à l’exécution.</p>
 <div class="row"><div class="field"><label>Repère du bâtiment</label><input id="planMark" value="BAT-01" maxlength="30"></div><div class="field"><label>Longueur (m)</label><input id="planL" type="number" min="2" max="60" step="0.5" value="12"></div><div class="field"><label>Largeur (m)</label><input id="planW" type="number" min="2" max="60" step="0.5" value="9"></div><div class="field"><label>Hauteur d’étage (m)</label><input id="planH" type="number" min="2.4" max="6" step="0.1" value="3"></div><div class="field"><label>Nombre de niveaux</label><input id="planFloors" type="number" min="1" max="8" step="1" value="2"></div><div class="field"><label>Travées longueur</label><input id="planNX" type="number" min="1" max="6" step="1" value="3"></div><div class="field"><label>Travées largeur</label><input id="planNY" type="number" min="1" max="6" step="1" value="2"></div></div>
 <h4>Sections et détails du modèle (dimensions géométriques)</h4>
@@ -205,7 +205,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <div class="view-tools no-print"><button class="secondary" onclick="switchPlanView('2d')">Vue 2D</button><button class="secondary" onclick="switchPlanView('3d')">Vue 3D</button><button class="secondary" onclick="fitPlanView()">Cadrer le dessin</button></div><div id="planResult" class="result hidden"></div><div id="elementInfo" class="notice hidden">Sélectionnez un élément du modèle pour afficher ses propriétés.</div><div class="notice">Limites de V11.1 : modèle géométrique conceptuel à projection axonométrique fixe. Les sections et fondations peuvent être paramétrées dans cette vue ; les armatures affichées restent schématiques. Les charges, connexions, normes, IFC et plans d’exécution ne sont pas modélisés. Les dimensions et quantités sont indicatives et doivent être définies et validées par un ingénieur avant toute utilisation technique.</div></section>
 <section id="report" class="panel hidden"><h3>📄 Rapport du projet</h3><div id="reportTitle" class="muted">Sélectionnez un projet pour consulter ses résultats.</div><div id="reportContent" class="list"></div><button class="no-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary no-print" onclick="exportBackup()">Exporter sauvegarde JSON</button></section>
 <div class="notice">MAROUA BET est un outil d'aide et de pré-étude. Les résultats ne constituent pas des plans d'exécution ni une validation réglementaire. Les vérifications complètes et la validation par un ingénieur qualifié sont indispensables avant toute construction. Le choix Maroc / France règle le profil et la devise, mais ne certifie pas la conformité aux normes locales.</div>
-</main><footer>MAROUA BET · V11.3 BIM CONNECT · Métré, devis et modèle structurel — vérification des quantités et prix obligatoire avant engagement.</footer>
+</main><footer>MAROUA BET · V11.4 BIM QUANTITIES LINK · Métré, devis et modèle structurel — vérification des quantités et prix obligatoire avant engagement.</footer>
 <script>
 const keys=['projects','concrete','slab','beam','poteau','ferraillage','fondations','semellefilante','radier','metre','quote','plans','report'];
 let activeId=localStorage.getItem('mb_active')||'';
@@ -229,13 +229,14 @@ function renderAll(){let a=db();if(!a.some(p=>p.id===activeId)){activeId=a.lengt
 function saveRecord(title,html){let p=current();if(!p){alert('Créez ou sélectionnez un projet avant d’enregistrer le calcul.');show('projects');return}let a=db(),target=a.find(x=>x.id===activeId);if(!Array.isArray(target.records))target.records=[];target.records.unshift({id:'r'+Date.now(),title,html,at:new Date().toLocaleString('fr-FR')});save(a);renderAll();alert('Résultat enregistré dans : '+target.name)}
 function result(id,html,title){$(id).innerHTML=html;$(id).classList.remove('hidden');saveRecord(title,html)}
 let latestPlanSVG='',latestPlan2D='',activePlanView='3d',latestBimParams=null;
+let lastFoundationKind=null;
 function switchPlanView(v){activePlanView=v;const el=document.getElementById('planDrawing');if(el){if(v==='2d'){el.innerHTML=latestPlan2D;}else{el.innerHTML='<div id="bim3dHost" class="bim3d-host"><div class="bim3d-hud">3D interactif · Glisser : rotation · Pincer : zoom · Deux doigts : déplacement</div></div>';if(latestBimParams&&window.renderBim3D)window.renderBim3D('bim3dHost',latestBimParams);}}const t=document.getElementById('planViewLabel');if(t)t.textContent=v==='2d'?'Plan 2D — vue en plan':'Modèle 3D haute qualité — caméra libre';}
 function fitPlanView(){if(activePlanView==='3d'&&window.fitBim3D){window.fitBim3D();return;}switchPlanView(activePlanView);const el=document.querySelector('#planDrawing svg');if(el){el.style.width='100%';el.style.height='100%';el.setAttribute('preserveAspectRatio','xMidYMid meet');}}
 function generatePlan(){
  // Reprise automatique des dernières dimensions calculées dans les modules métier.
  if(typeof lastColumnTakeoff!=='undefined'&&lastColumnTakeoff){$('bimColB').value=lastColumnTakeoff.b;$('bimColH').value=lastColumnTakeoff.h;}
  if(typeof lastBeamGeometry!=='undefined'&&lastBeamGeometry){$('bimBeamB').value=lastBeamGeometry.b;$('bimBeamH').value=lastBeamGeometry.h;}
- if(typeof lastFooting!=='undefined'&&lastFooting){$('bimFoundationType').value='isolated';$('bimFootA').value=lastFooting.A;$('bimFootB').value=lastFooting.B;$('bimFootH').value=lastFooting.H;}else if(typeof lastStrip!=='undefined'&&lastStrip){$('bimFoundationType').value='strip';$('bimFootA').value=lastStrip.L;$('bimFootB').value=lastStrip.B;$('bimFootH').value=lastStrip.H;}else if(typeof lastRaft!=='undefined'&&lastRaft){$('bimFoundationType').value='raft';$('bimFootA').value=lastRaft.L;$('bimFootB').value=lastRaft.B;$('bimFootH').value=lastRaft.H;}
+ if(lastFoundationKind==='isolated'&&lastFooting){$('bimFoundationType').value='isolated';$('bimFootA').value=lastFooting.A;$('bimFootB').value=lastFooting.B;$('bimFootH').value=lastFooting.H;}else if(lastFoundationKind==='strip'&&lastStrip){$('bimFoundationType').value='strip';$('bimFootA').value=lastStrip.L;$('bimFootB').value=lastStrip.B;$('bimFootH').value=lastStrip.H;}else if(lastFoundationKind==='raft'&&lastRaft){$('bimFoundationType').value='raft';$('bimFootA').value=lastRaft.L;$('bimFootB').value=lastRaft.B;$('bimFootH').value=lastRaft.H;}
  const mark=$('planMark').value.trim()||'BAT-01',L=Number($('planL').value),W=Number($('planW').value),H=Number($('planH').value),F=Math.round(Number($('planFloors').value)),NX=Math.round(Number($('planNX').value)),NY=Math.round(Number($('planNY').value));
  if(![L,W,H,F,NX,NY].every(Number.isFinite)||L<2||W<2||H<2.4||F<1||F>8||NX<1||NX>6||NY<1||NY>6||L>60||W>60)return alert('Vérifiez les dimensions et le nombre de niveaux/travées.');
  const showS=$('showSlabs').checked,showB=$('showBeams').checked,showC=$('showColumns').checked,showF=$('showFoundations').checked,showR=$('showRebar').checked,foundationType=$('bimFoundationType').value,dx=L/NX,dy=W/NY;
@@ -268,7 +269,7 @@ function generatePlan(){
  parts.push(`<text x="450" y="625" text-anchor="middle" fill="#d2c8b3" font-size="15">${fmtN(L)} × ${fmtN(W)} m · ${F} niveau(x) · hauteur ${fmtN(F*H)} m</text>`);
  latestPlanSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Modèle structurel 3D">${parts.join('')}</svg>`;
  const ncol=(NX+1)*(NY+1),nbeam=F*(NX*(NY+1)+NY*(NX+1));
- const sourceSummary=[(typeof lastColumnTakeoff!=='undefined'&&lastColumnTakeoff)?'Poteau '+lastColumnTakeoff.b+'×'+lastColumnTakeoff.h+' cm':'Poteau : paramètres BIM',(typeof lastBeamGeometry!=='undefined'&&lastBeamGeometry)?'Poutre '+lastBeamGeometry.b+'×'+lastBeamGeometry.h+' cm':'Poutre : paramètres BIM',(typeof lastFooting!=='undefined'&&lastFooting)?'Semelle isolée reprise':(typeof lastStrip!=='undefined'&&lastStrip)?'Semelle filante reprise':(typeof lastRaft!=='undefined'&&lastRaft)?'Radier repris':'Fondation : paramètres BIM'].join(' · ');
+ const sourceSummary=[(typeof lastColumnTakeoff!=='undefined'&&lastColumnTakeoff)?'Poteau '+lastColumnTakeoff.b+'×'+lastColumnTakeoff.h+' cm':'Poteau : paramètres BIM',(typeof lastBeamGeometry!=='undefined'&&lastBeamGeometry)?'Poutre '+lastBeamGeometry.b+'×'+lastBeamGeometry.h+' cm':'Poutre : paramètres BIM',(lastFoundationKind==='isolated'&&lastFooting)?'Semelle isolée reprise':(lastFoundationKind==='strip'&&lastStrip)?'Semelle filante reprise':(lastFoundationKind==='raft'&&lastRaft)?'Radier repris':'Fondation : paramètres BIM'].join(' · ');
  $('planResult').innerHTML=`<b>Modèle structurel généré — ${escTxt}</b><br>Emprise : <b>${fmtN(L*W)} m²</b> · Hauteur totale : <b>${fmtN(F*H)} m</b><br>Niveaux : <b>${F}</b> · Trame : <b>${NX} × ${NY} travées</b> · Poteaux : <b>${ncol}</b> · Poutres : <b>${nbeam}</b><br><small>Sources : ${esc(sourceSummary)}</small><p id="planViewLabel" class="muted">Modèle 3D — vue axonométrique</p><div class="bim3d-actions no-print"><button type="button" class="secondary" onclick="fitPlanView()">Recentrer le modèle</button><button type="button" class="secondary" onclick="window.toggleBimAutoRotate&&window.toggleBimAutoRotate()">Rotation automatique</button></div><div id="planDrawing" class="drawing-wrap"><div id="bim3dHost" class="bim3d-host"><div class="bim3d-hud">3D interactif · Glisser : rotation · Pincer : zoom</div></div></div><p class="muted">Sélectionnez un élément pour afficher son repère. Modèle géométrique paramétrique. Les armatures sont schématiques et doivent être définies/validées par un ingénieur.</p>`;
  $('planResult').classList.remove('hidden');$('elementInfo').classList.remove('hidden');
  $('planResult').querySelector('#planDrawing').addEventListener('click',e=>{let el=e.target.closest('[data-element]');if(!el)return;$('elementInfo').innerHTML='<b>Élément sélectionné :</b> '+esc(el.getAttribute('data-element'))+'<br><span class="muted">Les sections et propriétés de calcul restent à définir et valider dans une prochaine étape.</span>';});
@@ -358,7 +359,7 @@ function calcBeam(){
     beamCount<1||!Number.isInteger(beamCount)||beamBars<1||!Number.isInteger(beamBars)||
     beamBarDia<=0||beamBarLen<=0||beamTieDia<=0||beamTieSpacing<=0||beamTieLen<=0)
    return alert('Vérifiez les données de métré : nombres entiers positifs, diamètres, longueurs et espacement strictement positifs.');
- lastBeamGeometry={b,h,L,beamCount};
+ lastBeamGeometry={b,h,L,beamCount,concreteVol,totalSteel,mainMass,tieMass};
  const concreteVol=(b/100)*(h/100)*L*beamCount;
  const tiesPerBeam=Math.floor(L*100/beamTieSpacing)+1;
  const mainQty=beamCount*beamBars,mainLength=mainQty*beamBarLen;
@@ -404,7 +405,7 @@ function calcFooting(){
  const concrete=A*B*H*count,blindingVol=A*B*blinding*count;
  const formwork=2*(A+B)*H*count;
  const backfill=Math.max(0,excavation-concrete-blindingVol);
- lastFooting={mark,count,A,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};
+ lastFooting={mark,count,A,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};lastFoundationKind='isolated';
  const f=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
  const html=`<b>Quantitatif préliminaire — Semelle isolée ${esc(mark)}</b><hr><b>Dimensions</b><br>${f(A)} × ${f(B)} × ${f(H)} m<br>Nombre : ${count}<hr><b>Quantités totales</b><br>Fouille théorique : <b>${f(excavation)} m³</b><br>Béton de semelle : <b>${f(concrete)} m³</b><br>Béton de propreté : <b>${f(blindingVol)} m³</b><br>Coffrage latéral : <b>${f(formwork)} m²</b><br>Remblai théorique : <b>${f(backfill)} m³</b><hr><small>Fouille calculée avec un jeu de ${f(clearance)} m par côté et une profondeur de ${f(depth)} m. Coffrage limité aux quatre faces latérales.</small><div class="notice"><b>Limites :</b> estimation de quantités uniquement. Ce résultat ne valide pas les dimensions de la semelle ni la sécurité de la fondation. Étude géotechnique et validation par ingénieur structure obligatoires.</div>`;
  result('footingResult',html,'Fondations — quantitatif semelle '+mark);
@@ -419,7 +420,7 @@ function calcStripFooting(){
  const excavation=(L+2*clearance)*(B+2*clearance)*depth*count;
  const concrete=L*B*H*count,blindingVol=(L+2*clearance)*(B+2*clearance)*blinding*count;
  const formwork=2*L*H*count,backfill=Math.max(0,excavation-concrete-blindingVol);
- lastStrip={mark,count,L,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};
+ lastStrip={mark,count,L,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};lastFoundationKind='strip';
  const f=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
  const html=`<b>Quantitatif préliminaire — Semelle filante ${esc(mark)}</b><hr><b>Dimensions</b><br>${f(L)} × ${f(B)} × ${f(H)} m<br>Nombre de tronçons : ${count}<hr><b>Quantités totales</b><br>Fouille théorique : <b>${f(excavation)} m³</b><br>Béton de semelle : <b>${f(concrete)} m³</b><br>Béton de propreté : <b>${f(blindingVol)} m³</b><br>Coffrage latéral longitudinal : <b>${f(formwork)} m²</b><br>Remblai théorique : <b>${f(backfill)} m³</b><hr><small>Fouille avec jeu de ${f(clearance)} m par côté et profondeur ${f(depth)} m. Le béton de propreté couvre le fond de fouille élargi.</small><div class="notice"><b>Limites :</b> estimation de quantités uniquement. Ce résultat ne valide ni les dimensions ni la sécurité de la fondation. Étude géotechnique et validation par ingénieur structure obligatoires.</div>`;
  result('stripResult',html,'Fondations — quantitatif semelle filante '+mark);
@@ -434,7 +435,7 @@ function calcRaft(){
  const excavation=(L+2*clearance)*(B+2*clearance)*depth*count;
  const concrete=L*B*H*count,blindingVol=(L+2*clearance)*(B+2*clearance)*blinding*count;
  const formwork=2*(L+B)*H*count,backfill=Math.max(0,excavation-concrete-blindingVol);
- lastRaft={mark,count,L,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};
+ lastRaft={mark,count,L,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};lastFoundationKind='raft';
  const f=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
  const html=`<b>Quantitatif préliminaire — Radier ${esc(mark)}</b><hr><b>Dimensions</b><br>${f(L)} × ${f(B)} × ${f(H)} m<br>Nombre : ${count}<hr><b>Quantités totales</b><br>Fouille théorique : <b>${f(excavation)} m³</b><br>Béton de radier : <b>${f(concrete)} m³</b><br>Béton de propreté : <b>${f(blindingVol)} m³</b><br>Coffrage périphérique : <b>${f(formwork)} m²</b><br>Remblai théorique : <b>${f(backfill)} m³</b><hr><small>Fouille avec jeu de ${f(clearance)} m par côté et profondeur ${f(depth)} m. Le béton de propreté couvre le fond de fouille élargi.</small><div class="notice"><b>Limites :</b> estimation de quantités uniquement. Ce résultat ne valide ni les dimensions ni la sécurité du radier. Étude géotechnique et validation par ingénieur structure obligatoires.</div>`;
  result('raftResult',html,'Fondations — quantitatif radier '+mark);
@@ -448,6 +449,17 @@ function addMetreLine(label='',unit='m³',qty='',loss='0'){
   const safeLabel=esc(label);
   row.innerHTML=`<div class="field"><label>Désignation</label><input class="ml-label" type="text" maxlength="80" placeholder="Ex. Béton semelle" value="${safeLabel}"></div><div class="field"><label>Unité</label><select class="ml-unit"><option ${unit==='m³'?'selected':''}>m³</option><option ${unit==='m²'?'selected':''}>m²</option><option ${unit==='ml'?'selected':''}>ml</option><option ${unit==='kg'?'selected':''}>kg</option><option ${unit==='t'?'selected':''}>t</option><option ${unit==='u'?'selected':''}>u</option><option ${unit==='forfait'?'selected':''}>forfait</option></select></div><div class="field"><label>Quantité</label><input class="ml-qty" type="number" min="0" step="any" placeholder="0" value="${qty}"></div><div class="field"><label>Pertes / marge (%)</label><input class="ml-loss" type="number" min="0" max="100" step="0.1" value="${loss}"></div><button type="button" class="danger no-print" onclick="removeMetreLine(${id})">Supprimer</button>`;
   host.appendChild(row);
+}
+function importCalculatedQuantitiesToMetre(){
+ const rows=[];
+ if(typeof lastColumnTakeoff!=='undefined'&&lastColumnTakeoff){const d=lastColumnTakeoff;rows.push({label:'Béton poteaux — '+d.mark,unit:'m³',qty:d.volume},{label:'Acier poteaux — '+d.mark,unit:'kg',qty:d.totalMass});}
+ if(typeof lastBeamGeometry!=='undefined'&&lastBeamGeometry){const d=lastBeamGeometry;rows.push({label:'Béton poutres',unit:'m³',qty:d.concreteVol},{label:'Acier poutres — estimation',unit:'kg',qty:d.totalSteel});}
+ const fd=lastFoundationKind==='isolated'?lastFooting:lastFoundationKind==='strip'?lastStrip:lastFoundationKind==='raft'?lastRaft:null;
+ if(fd){const name=lastFoundationKind==='isolated'?'Semelles isolées':lastFoundationKind==='strip'?'Semelles filantes':'Radier';rows.push({label:'Béton — '+name+' '+fd.mark,unit:'m³',qty:fd.concrete},{label:'Béton de propreté — '+name,unit:'m³',qty:fd.blindingVol},{label:'Fouille — '+name,unit:'m³',qty:fd.excavation},{label:'Coffrage — '+name,unit:'m²',qty:fd.formwork},{label:'Remblai — '+name,unit:'m³',qty:fd.backfill});}
+ const valid=rows.filter(r=>Number.isFinite(r.qty)&&r.qty>=0);
+ if(!valid.length)return alert('Aucun quantitatif calculé à importer. Calculez d’abord un poteau, une poutre ou une fondation.');
+ valid.forEach(r=>addMetreLine(r.label,r.unit,String(Number(r.qty.toFixed(3))),'0'));
+ alert(valid.length+' poste(s) importé(s) dans le Métré. Vérifiez les quantités et évitez les doublons avant validation.');
 }
 function removeMetreLine(id){const row=$('metreLines').querySelector(`[data-id="${id}"]`);if(row)row.remove()}
 function readMetreLines(){return [...$('metreLines').querySelectorAll('.metre-line')].map(row=>({label:row.querySelector('.ml-label').value.trim(),unit:row.querySelector('.ml-unit').value,qty:Number(row.querySelector('.ml-qty').value),loss:Number(row.querySelector('.ml-loss').value)}))}
