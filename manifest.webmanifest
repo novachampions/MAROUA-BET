@@ -1,9 +1,9 @@
 {
-  "name": "MAROUA BET",
-  "short_name": "MAROUA BET",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0b0b0d",
-  "theme_color": "#0b0b0d",
-  "icons": []
+  "name":"MAROUA BET V6",
+  "short_name":"MAROUA BET",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#0b0b0d",
+  "theme_color":"#0b0b0d",
+  "icons":[]
 }

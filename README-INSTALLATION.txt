@@ -1,11 +1,15 @@
-MAROUA BET V5 — INSTALLATION
-1. Décompressez ce ZIP.
-2. Ouvrez le dépôt GitHub novachampions/MAROUA-BET.
-3. Remplacez à la racine les fichiers index.html, manifest.webmanifest et sw.js.
-4. Validez (Commit changes).
-5. Ouvrez https://novachampions.github.io/MAROUA-BET/ dans Chrome normal, puis Actualiser.
+MAROUA BET V6 — INSTALLATION
 
-V5 conserve les mêmes clés de stockage local que V3/V4 (mb_v3_projects et mb_active).
-Elle ajoute un bandeau Projet actif, une sélection visible et un bouton Ouvrir / Activer.
-Les données sont locales au navigateur et ne sont pas synchronisées dans le cloud.
-Attention : calculs préliminaires uniquement, à vérifier par un ingénieur qualifié avant toute utilisation de chantier.
+1) Décompressez le ZIP.
+2) Sur GitHub, ouvrez le dépôt novachampions/MAROUA-BET.
+3) Remplacez les fichiers index.html, manifest.webmanifest et sw.js par ceux du dossier V6.
+4) Validez avec Commit changes.
+5) Ouvrez https://novachampions.github.io/MAROUA-BET/ et actualisez.
+
+V6 ajoute au formulaire de création du projet :
+- Pays : Maroc ou France
+- Langue par défaut : Maroc -> arabe ; France -> français (modifiable)
+- Devise enregistrée : MAD pour Maroc, EUR pour France
+
+Le noyau V5 (projets, dalles, poutres, béton, métré, devis et rapports) est chargé depuis une copie immuable de V5 afin de préserver ses calculs. Une connexion Internet est nécessaire au chargement initial.
+Les profils pays et la devise sont des métadonnées de projet ; ils ne certifient pas la conformité réglementaire des calculs. Toute étude doit être vérifiée par un ingénieur qualifié.
