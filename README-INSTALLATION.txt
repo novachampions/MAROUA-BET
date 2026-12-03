@@ -1,16 +1,17 @@
-MAROUA BET V10.8 — DEVIS & ÉCONOMIE PROFESSIONNEL
+MAROUA BET V10.9 — PLANS 2D / ESQUISSE 3D
 
 Installation / mise à jour :
 1. Décompresser le ZIP dans un nouveau dossier.
 2. Ouvrir index.html dans le navigateur.
-3. Ouvrir la rubrique « Devis ».
+3. Ouvrir la rubrique « Plans 2D / 3D ».
 
-Nouveautés V10.8 :
-- Devis multi-postes avec désignation, unité, quantité et prix unitaire.
-- Import des postes du dernier métré calculé (dans la même session).
-- Remise globale et TVA configurables.
-- Calcul du brut HT, remise, net HT, TVA et total TTC estimatif.
-- Export CSV et impression / PDF.
+Nouveautés V10.9 :
+- Saisie du repère et des dimensions d'un volume rectangulaire.
+- Génération d'une vue en plan 2D schématique avec dimensions.
+- Génération d'une projection isométrique 3D indicative.
+- Calcul de l'emprise au sol et du volume géométrique.
+- Enregistrement de l'esquisse dans l'historique du projet actif.
+- Export de la composition en SVG et impression / PDF.
 
-Les prix unitaires, taux de TVA et conditions doivent être vérifiés par l'utilisateur selon le projet et la réglementation applicable. Cette application fournit des estimations et ne constitue pas une offre commerciale, un conseil fiscal ou un engagement contractuel.
-Les modules structurels et de fondations restent des outils de pré-étude et doivent être validés par des professionnels qualifiés avant toute construction.
+Limites : il s'agit d'une esquisse géométrique d'un volume rectangulaire unique. Elle ne produit pas de plans architecturaux ou structurels d'exécution et ne comporte pas les murs détaillés, ouvertures, niveaux, réseaux, calculs de structure ou vérifications réglementaires. Toute construction exige des plans et validations établis par les professionnels compétents.
+Les anciennes données de projets restent stockées localement sur l'appareil. Exportez régulièrement une sauvegarde JSON depuis la rubrique Rapport.

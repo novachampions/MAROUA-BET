@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d"><meta name="description" content="MAROUA BET - gestion de projets, calculs préliminaires et quantitatif Poutre PRO">
-<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V10.8 DEVIS PRO</title>
+<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V10.9 PLANS 2D/3D</title>
 <style>
 :root{--bg:#0b0b0d;--panel:#151519;--gold:#d8b45a;--gold2:#f1d58b;--txt:#f4f1e8;--muted:#aaa6a0;--line:#34343b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302719 0,transparent 32%),var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
@@ -41,7 +41,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 
 </style></head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V10.8</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
+<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V10.9</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
 <main>
 <section class="hero"><h2>Gestion de projets & calculs</h2><p>V10.8 : métré professionnel et devis estimatif multi-postes, en complément des modules de quantitatif. Les résultats ne constituent pas une validation technique ou contractuelle.</p></section>
 <section class="panel no-print" id="activePanel"><h3>📁 Projet actif</h3><div class="active-banner" id="activeBanner">Aucun projet sélectionné</div><div class="row"><div class="field"><label>Choisir un projet</label><select id="activeProject" onchange="selectProject(this.value)"><option value="">— Sélectionner —</option></select></div><div class="field"><label>État</label><input id="activeInfo" readonly value="Aucun projet sélectionné"></div></div><button class="secondary" onclick="show('projects')">Gérer les projets</button></section>
@@ -57,6 +57,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <button class="tile" onclick="show('radier')"><b>▰ Radier</b><span>Quantitatif béton, fouille et coffrage</span></button>
 <button class="tile" onclick="show('metre')"><b>📐 Métré</b><span>Béton, coffrage, acier</span></button>
 <button class="tile" onclick="show('quote')"><b>💰 Devis</b><span>Estimation MAD / EUR</span></button>
+<button class="tile" onclick="show('plans')"><b>📐 Plans 2D / 3D</b><span>Esquisse géométrique du projet</span></button>
 <button class="tile" onclick="show('report')"><b>📄 Rapport</b><span>Historique du projet / PDF</span></button>
 </div>
 <section id="projects" class="panel hidden"><h3>📁 Gestion des projets</h3><div class="row">
@@ -193,11 +194,16 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <div class="row no-print" style="margin-top:10px"><button onclick="calcQuote()">Calculer et enregistrer</button><button class="secondary" onclick="exportQuoteCSV()">Exporter CSV</button><button class="secondary" onclick="printQuote()">Imprimer / PDF</button></div>
 <div id="quoteResult" class="result hidden"></div>
 <div class="notice">Devis indicatif uniquement : vérifiez les quantités, prix, taxes, conditions contractuelles, transport, main-d’œuvre, frais de chantier et exigences fiscales applicables. Les montants ne constituent ni une offre commerciale ni un engagement de prix.</div></section>
+<section id="plans" class="panel hidden"><h3>📐 Plans 2D & Modélisation 3D — V10.9 (esquisse)</h3>
+<p class="muted">Créez une représentation géométrique simple d’un volume rectangulaire. Les vues sont schématiques et ne sont pas des plans d’exécution.</p>
+<div class="row"><div class="field"><label>Repère</label><input id="planMark" value="VOL-01" maxlength="30"></div><div class="field"><label>Longueur (m)</label><input id="planL" type="number" min="0.1" step="0.1" value="10"></div><div class="field"><label>Largeur (m)</label><input id="planW" type="number" min="0.1" step="0.1" value="8"></div><div class="field"><label>Hauteur (m)</label><input id="planH" type="number" min="0.1" step="0.1" value="3"></div></div>
+<div class="row no-print"><button onclick="generatePlan()">Générer les vues</button><button class="secondary" onclick="exportPlanSVG()">Exporter SVG</button><button class="secondary" onclick="printPlan()">Imprimer / PDF</button></div>
+<div id="planResult" class="result hidden"></div><div class="notice">Limites : représentation conceptuelle d’un seul volume rectangulaire, sans murs détaillés, ouvertures, niveaux, cotations réglementaires, structure, réseaux ni échelle d’exécution. La vue 3D est une projection isométrique indicative. Ne pas utiliser pour construire sans plans établis et validés par les professionnels compétents.</div></section>
 <section id="report" class="panel hidden"><h3>📄 Rapport du projet</h3><div id="reportTitle" class="muted">Sélectionnez un projet pour consulter ses résultats.</div><div id="reportContent" class="list"></div><button class="no-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary no-print" onclick="exportBackup()">Exporter sauvegarde JSON</button></section>
 <div class="notice">MAROUA BET est un outil d'aide et de pré-étude. Les résultats ne constituent pas des plans d'exécution ni une validation réglementaire. Les vérifications complètes et la validation par un ingénieur qualifié sont indispensables avant toute construction. Le choix Maroc / France règle le profil et la devise, mais ne certifie pas la conformité aux normes locales.</div>
-</main><footer>MAROUA BET · V10.8 · Prototype de métré et devis estimatifs — vérification des quantités et prix obligatoire avant engagement.</footer>
+</main><footer>MAROUA BET · V10.9 · Métré, devis et esquisses géométriques — vérification des quantités et prix obligatoire avant engagement.</footer>
 <script>
-const keys=['projects','concrete','slab','beam','poteau','ferraillage','fondations','semellefilante','radier','metre','quote','report'];
+const keys=['projects','concrete','slab','beam','poteau','ferraillage','fondations','semellefilante','radier','metre','quote','plans','report'];
 let activeId=localStorage.getItem('mb_active')||'';
 const $=id=>document.getElementById(id),num=id=>Number($(id).value),fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2});
 function db(){try{const x=JSON.parse(localStorage.getItem('mb_v3_projects')||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
@@ -218,6 +224,20 @@ function renderProjects(){let a=db();$('projectList').innerHTML=a.length?a.map(p
 function renderAll(){let a=db();if(!a.some(p=>p.id===activeId)){activeId=a.length?a[0].id:'';localStorage.setItem('mb_active',activeId)}$('activeProject').innerHTML='<option value="">— Sélectionner —</option>'+a.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');$('activeProject').value=activeId;let p=current();$('activeInfo').value=p?p.name+' — '+(p.records||[]).length+' résultat(s)':'Aucun projet sélectionné';$('activeBanner').textContent=p?'Projet actif : '+p.name+' · '+(p.country==='FR'?'France':'Maroc')+' · '+(p.currency||'MAD'):'Aucun projet sélectionné — ouvrez Projets pour en créer un.';$('currencyTitle').textContent=currency();updateNormProfile();renderProjects();renderReport()}
 function saveRecord(title,html){let p=current();if(!p){alert('Créez ou sélectionnez un projet avant d’enregistrer le calcul.');show('projects');return}let a=db(),target=a.find(x=>x.id===activeId);if(!Array.isArray(target.records))target.records=[];target.records.unshift({id:'r'+Date.now(),title,html,at:new Date().toLocaleString('fr-FR')});save(a);renderAll();alert('Résultat enregistré dans : '+target.name)}
 function result(id,html,title){$(id).innerHTML=html;$(id).classList.remove('hidden');saveRecord(title,html)}
+let latestPlanSVG='';
+function generatePlan(){
+ const mark=$('planMark').value.trim()||'VOL-01',L=num('planL'),W=num('planW'),H=num('planH');
+ if(![L,W,H].every(Number.isFinite)||L<=0||W<=0||H<=0||L>1000||W>1000||H>1000)return alert('Saisissez des dimensions positives et raisonnables (maximum 1000 m).');
+ const volume=L*W*H, scale=Math.min(340/L,230/W),pw=L*scale,ph=W*scale,ox=65,oy=45;
+ const plan=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" aria-label="Plan 2D schématique"><rect width="460" height="330" fill="#111116"/><text x="20" y="25" fill="#f4f4f5" font-size="15" font-weight="bold">VUE EN PLAN — ${esc(mark)}</text><rect x="${ox}" y="${oy}" width="${pw}" height="${ph}" fill="#24242b" stroke="#d6ad55" stroke-width="3"/><text x="${ox+pw/2}" y="${oy+ph/2}" fill="#fff" text-anchor="middle" font-size="15">${fmt(L)} m × ${fmt(W)} m</text><line x1="${ox}" y1="${oy+ph+28}" x2="${ox+pw}" y2="${oy+ph+28}" stroke="#eee"/><text x="${ox+pw/2}" y="${oy+ph+48}" fill="#eee" text-anchor="middle" font-size="12">${fmt(L)} m</text><line x1="${ox+pw+25}" y1="${oy}" x2="${ox+pw+25}" y2="${oy+ph}" stroke="#eee"/><text x="${ox+pw+38}" y="${oy+ph/2}" fill="#eee" font-size="12" transform="rotate(90 ${ox+pw+38} ${oy+ph/2})">${fmt(W)} m</text></svg>`;
+ const k=Math.min(18,260/Math.max(L,W,H)),dx=L*k*.72,dy=W*k*.72,dz=H*k*.72,x=105,y=235;
+ const p3=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" role="img" aria-label="Volume 3D isométrique schématique"><rect width="460" height="330" fill="#111116"/><text x="20" y="25" fill="#f4f4f5" font-size="15" font-weight="bold">VUE 3D ISOMÉTRIQUE — ${esc(mark)}</text><polygon points="${x},${y} ${x+dx},${y-dy/2} ${x+dx},${y-dy/2-dz} ${x},${y-dz}" fill="#9a7837" stroke="#f0cf7a" stroke-width="2"/><polygon points="${x},${y} ${x+dx},${y-dy/2} ${x+dx-dy},${y+dy/2} ${x-dy},${y+dy/2}" fill="#6f572c" stroke="#f0cf7a" stroke-width="2"/><polygon points="${x+dx},${y-dy/2} ${x+dx-dy},${y+dy/2} ${x+dx-dy},${y+dy/2-dz} ${x+dx},${y-dy/2-dz}" fill="#b38d45" stroke="#f0cf7a" stroke-width="2"/><text x="${x+dx/2}" y="${y-dy/4+18}" fill="#fff" font-size="12" text-anchor="middle">L ${fmt(L)} m</text><text x="${x+dx-dy/2}" y="${y+dy/4+24}" fill="#fff" font-size="12" text-anchor="middle">W ${fmt(W)} m</text><text x="${x+dx+12}" y="${y-dz/2}" fill="#fff" font-size="12">H ${fmt(H)} m</text></svg>`;
+ latestPlanSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330">${plan.replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330"','<svg x="0" y="0" width="460" height="330"').replace('</svg>','</svg>')}${p3.replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330"','<svg x="480" y="0" width="460" height="330"')}</svg>`;
+ $('planResult').innerHTML=`<b>Esquisse géométrique — ${esc(mark)}</b><br>Dimensions : ${fmt(L)} × ${fmt(W)} × ${fmt(H)} m<br>Emprise au sol : <b>${fmt(L*W)} m²</b> · Volume géométrique : <b>${fmt(volume)} m³</b><div class="row" style="align-items:flex-start;margin-top:12px"><div style="flex:1;min-width:260px">${plan}</div><div style="flex:1;min-width:260px">${p3}</div></div>`;
+ $('planResult').classList.remove('hidden');saveRecord('Plans 2D/3D — esquisse '+mark,$('planResult').innerHTML);
+}
+function exportPlanSVG(){if(!latestPlanSVG)return alert('Générez d’abord les vues.');const blob=new Blob([latestPlanSVG],{type:'image/svg+xml;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MAROUA-BET-Esquisse-2D-3D.svg';a.click();URL.revokeObjectURL(url)}
+function printPlan(){if(!$('planResult').classList.contains('hidden')===false)return alert('Générez d’abord les vues.');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres contextuelles pour imprimer.');w.document.write('<html><head><title>MAROUA BET — Esquisse</title><style>body{font:14px Arial;padding:20px;color:#222}.row{display:flex;gap:10px}svg{width:49%;height:auto}</style></head><body>'+ $('planResult').innerHTML+'</body></html>');w.document.close();w.focus();w.print()}
 function calcConcrete(){let l=num('cl'),w=num('cw'),h=num('ch'),n=num('cn');if([l,w,h,n].some(x=>x<=0))return alert('Vérifiez les dimensions et le nombre.');let v=l*w*h*n;result('concreteResult',`Élément : <b>${$('ctype').value}</b><br>Volume unitaire : <b>${fmt(l*w*h)} m³</b><br>Nombre : <b>${n}</b><br>Volume total : <span class="big">${fmt(v)} m³</span>`,'Volume béton')}
 function toggleSlabMoment(){let mode=$('sMomentMode')?.value||'auto';$('manualMomentField').style.display=mode==='manual'?'block':'none'}
 function calcSlab(){
