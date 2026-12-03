@@ -1,9 +1,24 @@
 {
-  "name": "MAROUA BET V11.4 BIM QUANTITIES LINK",
-  "short_name": "MAROUA BET",
+  "name": "INGENOVA — Engineering & Construction Technology",
+  "short_name": "INGENOVA",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b0b0d",
   "theme_color": "#0b0b0d",
-  "icons": []
+  "description": "Génie civil, béton armé, calculs, métrés, devis, BIM et modèle structurel 3D.",
+  "icons": [
+    {
+      "src": "ingenova-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ingenova-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
