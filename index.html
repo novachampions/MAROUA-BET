@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d"><meta name="description" content="MAROUA BET - gestion de projets, calculs préliminaires et quantitatif Poutre PRO">
-<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V11.2 BIM PRO</title>
+<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V11.2.1 BIM PRO</title>
 <style>
 :root{--bg:#0b0b0d;--panel:#151519;--gold:#d8b45a;--gold2:#f1d58b;--txt:#f4f1e8;--muted:#aaa6a0;--line:#34343b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302719 0,transparent 32%),var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
@@ -41,7 +41,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 
 </style></head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V11.2</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
+<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V11.2.1</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
 <main>
 <section class="hero"><h2>Gestion de projets & calculs</h2><p>V11.1 : métré professionnel, devis estimatif et première modélisation structurelle multi-niveaux. Les résultats ne constituent pas une validation technique ou contractuelle.</p></section>
 <section class="panel no-print" id="activePanel"><h3>📁 Projet actif</h3><div class="active-banner" id="activeBanner">Aucun projet sélectionné</div><div class="row"><div class="field"><label>Choisir un projet</label><select id="activeProject" onchange="selectProject(this.value)"><option value="">— Sélectionner —</option></select></div><div class="field"><label>État</label><input id="activeInfo" readonly value="Aucun projet sélectionné"></div></div><button class="secondary" onclick="show('projects')">Gérer les projets</button></section>
@@ -202,7 +202,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <div class="view-tools no-print"><button class="secondary" onclick="switchPlanView('2d')">Vue 2D</button><button class="secondary" onclick="switchPlanView('3d')">Vue 3D</button><button class="secondary" onclick="fitPlanView()">Cadrer le dessin</button></div><div id="planResult" class="result hidden"></div><div id="elementInfo" class="notice hidden">Sélectionnez un élément du modèle pour afficher ses propriétés.</div><div class="notice">Limites de V11.1 : modèle géométrique conceptuel à projection axonométrique fixe. Les sections, fondations, charges, connexions, ferraillages, normes, IFC et plans d’exécution ne sont pas encore modélisés. Les dimensions et quantités sont indicatives et doivent être définies et validées par un ingénieur avant toute utilisation technique.</div></section>
 <section id="report" class="panel hidden"><h3>📄 Rapport du projet</h3><div id="reportTitle" class="muted">Sélectionnez un projet pour consulter ses résultats.</div><div id="reportContent" class="list"></div><button class="no-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary no-print" onclick="exportBackup()">Exporter sauvegarde JSON</button></section>
 <div class="notice">MAROUA BET est un outil d'aide et de pré-étude. Les résultats ne constituent pas des plans d'exécution ni une validation réglementaire. Les vérifications complètes et la validation par un ingénieur qualifié sont indispensables avant toute construction. Le choix Maroc / France règle le profil et la devise, mais ne certifie pas la conformité aux normes locales.</div>
-</main><footer>MAROUA BET · V11.2 BIM PRO · Métré, devis et modèle structurel — vérification des quantités et prix obligatoire avant engagement.</footer>
+</main><footer>MAROUA BET · V11.2.1 BIM PRO · Métré, devis et modèle structurel — vérification des quantités et prix obligatoire avant engagement.</footer>
 <script>
 const keys=['projects','concrete','slab','beam','poteau','ferraillage','fondations','semellefilante','radier','metre','quote','plans','report'];
 let activeId=localStorage.getItem('mb_active')||'';
@@ -478,6 +478,16 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function exportBackup(){let p=current();if(!p)return alert('Sélectionnez un projet.');let blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MAROUA-BET-'+p.name.replace(/[^a-z0-9]/gi,'-')+'.json';a.click();URL.revokeObjectURL(url)}
 addMetreLine('Béton','m³','10','5');addMetreLine('Coffrage','m²','40','0');addMetreLine('Acier','kg','1000','0');addQuoteLine('Béton','m³','1','0');addQuoteLine('Coffrage','m²','10','0');addQuoteLine('Acier','kg','100','0');$('quoteDate').value=new Date().toISOString().slice(0,10);renderAll();toggleBeamMode();updateNormProfile();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+<script>
+window.addEventListener('error',function(e){if(e&&e.message&&/module|three|OrbitControls/i.test(e.message)){const host=document.getElementById('bim3dHost');if(host&&!host.querySelector('canvas'))host.innerHTML='<div style="padding:18px;color:#f3dca7;font:14px Arial;line-height:1.6"><b>تعذر تحميل مكتبة 3D</b><br>افتح التطبيق عبر رابط HTTPS وتأكد من اتصال الإنترنت، ثم أعد المحاولة.</div>';}});
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
@@ -486,7 +496,7 @@ function dispose(){if(raf)cancelAnimationFrame(raf);if(resizeObserver)resizeObse
 function mat(color,roughness=.72,metalness=.04){return new THREE.MeshStandardMaterial({color,roughness,metalness});}
 function addBox(parent,x,y,z,w,d,h,material,name){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y+h/2,z);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=name;parent.add(mesh);return mesh;}
 function addBeam(parent,a,b,width,height,material,name){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start),length=delta.length();const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,length,height),material);mesh.position.copy(start).add(end).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=name;parent.add(mesh);return mesh;}
-window.renderBim3D=(id,p)=>{host=document.getElementById(id);if(!host)return;dispose();scene=new THREE.Scene();scene.background=new THREE.Color(0x111318);scene.fog=new THREE.Fog(0x111318,Math.max(p.L,p.W)*2,Math.max(p.L,p.W)*7);const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
+window.renderBim3D=(id,p)=>{host=document.getElementById(id);if(!host)return;dispose();scene=new THREE.Scene();scene.background=new THREE.Color(0x111318);scene.fog=new THREE.Fog(0x111318,Math.max(p.L,p.W)*2,Math.max(p.L,p.W)*7);const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});}catch(err){host.innerHTML='<div style="padding:18px;color:#f3dca7;font:14px Arial;line-height:1.6"><b>تعذر تشغيل عرض 3D</b><br>تأكد من اتصال الإنترنت وتفعيل WebGL في المتصفح، ثم أعد فتح الصفحة. إذا استمر المشكل جرّب Chrome.</div>';console.error('MAROUA BET 3D WebGL error',err);return;}renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(w,h);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.appendChild(renderer.domElement);
 const max=Math.max(p.L,p.W,p.F*p.H),target=new THREE.Vector3(p.L/2,p.F*p.H/2,p.W/2);camera=new THREE.PerspectiveCamera(38,w/h,.1,max*30);camera.position.set(p.L*1.65,p.F*p.H*1.45,p.W*1.8);controls=new OrbitControls(camera,renderer.domElement);controls.target.copy(target);controls.enableDamping=true;controls.dampingFactor=.07;controls.rotateSpeed=.8;controls.zoomSpeed=1;controls.panSpeed=.8;controls.minDistance=Math.max(2,max*.35);controls.maxDistance=max*8;controls.maxPolarAngle=Math.PI*.495;controls.update();
 scene.add(new THREE.HemisphereLight(0xe7efff,0x45404a,2.0));const key=new THREE.DirectionalLight(0xffe2a8,3.1);key.position.set(p.L*1.2,p.F*p.H*2.4,p.W*1.6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-max*2;key.shadow.camera.right=max*2;key.shadow.camera.top=max*2;key.shadow.camera.bottom=-max*2;scene.add(key);const fill=new THREE.DirectionalLight(0x9dbdff,1.0);fill.position.set(-p.L,p.F*p.H,p.W);scene.add(fill);
 root=new THREE.Group();scene.add(root);const concrete=mat(0xb9c0ca,.84),beamMat=mat(0xd5ad58,.55,.12),slabMat=new THREE.MeshStandardMaterial({color:0x9b835b,roughness:.82,metalness:.02,transparent:true,opacity:.42,side:THREE.DoubleSide}),groundMat=mat(0x30343a,1,0);const dx=p.L/p.NX,dz=p.W/p.NY,colW=Math.max(.22,Math.min(.38,Math.min(dx,dz)*.09)),beamW=colW*.82,beamH=colW*.9,slabT=Math.max(.14,Math.min(.22,colW*.55));
