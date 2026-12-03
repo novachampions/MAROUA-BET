@@ -1,17 +1,14 @@
-MAROUA BET V11.0 — BIM PRO (première étape)
+MAROUA BET — V11.2 BIM PRO
 
-Installation / mise à jour :
-1. Décompresser le ZIP dans un nouveau dossier.
-2. Ouvrir index.html dans le navigateur.
-3. Ouvrir « Plans 2D / Modélisation structurelle BIM ».
+Cette version améliore la vue 3D avec un moteur WebGL Three.js et OrbitControls.
 
-Nouveautés V11.0 :
-- Génération d’une ossature structurelle axonométrique multi-niveaux.
-- Réglage de l’emprise, hauteur d’étage, nombre de niveaux et travées.
-- Affichage indépendant des dalles, poutres et poteaux.
-- Sélection d’un élément pour afficher son repère et son type.
-- Enregistrement du modèle dans l’historique du projet actif.
-- Export SVG et impression / PDF.
-- Conservation des modules antérieurs de calcul, métré et devis.
+Contrôles 3D :
+- Souris / doigt : glisser pour faire tourner le modèle.
+- Pincement à deux doigts ou molette : zoom.
+- Déplacement à deux doigts / bouton droit : déplacer la caméra.
+- Bouton « Recentrer le modèle » : revenir au cadrage initial.
+- Bouton « Rotation automatique » : activer/désactiver la rotation lente.
 
-Limites : cette première étape est un modèle géométrique conceptuel à projection fixe, pas un moteur BIM complet de type Revit/ArchiCAD. Elle ne gère pas encore les sections détaillées, fondations paramétriques, ouvertures, connexions, charges, ferraillages, IFC ou plans d’exécution. Les données ne remplacent pas les plans et validations d’un ingénieur qualifié. Les données des projets restent stockées localement sur l’appareil ; exportez régulièrement une sauvegarde JSON.
+IMPORTANT : le moteur 3D charge Three.js depuis jsDelivr. Une connexion Internet est donc nécessaire pour afficher le modèle 3D. Le reste de l’application conserve son fonctionnement local.
+
+Le modèle est conceptuel et ne constitue pas un plan d’exécution ni une validation de calcul. Les sections, charges, assemblages, ferraillages et conformité réglementaire doivent être étudiés et validés par un ingénieur compétent.
