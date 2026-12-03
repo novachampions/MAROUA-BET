@@ -14,9 +14,26 @@ h1{font-size:18px;margin:0;letter-spacing:1px}header small{color:var(--muted)}ma
 button,.btn{background:var(--gold);color:#17130a;border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;margin:5px 5px 5px 0}.secondary{background:#29282a;color:var(--gold2);border:1px solid #51452c}.danger{background:#472525;color:#ffdada}.result{background:#101b16;border:1px solid #28543e;border-radius:12px;padding:13px;margin-top:12px;line-height:1.8}.notice{background:#2b2417;border:1px solid #66502a;color:#f1dba7;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;margin:12px 0}
 .hidden{display:none!important}.muted{color:var(--muted)}.big{font-size:23px;color:var(--gold2);font-weight:850}.list{display:grid;gap:9px}.project{padding:13px;background:#101014;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.project.active{border-color:var(--gold);box-shadow:0 0 0 1px #d8b45a44}.project small{color:var(--muted)}.tag{font-size:11px;color:var(--gold);border:1px solid #6d572b;padding:3px 7px;border-radius:20px}.active-banner{border:1px solid var(--gold);background:#241e13;border-radius:12px;padding:12px;margin:10px 0;color:var(--gold2);font-weight:700}
 footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width:700px){main{padding:24px}.hero{padding:27px}.hero h2{font-size:27px}}@media print{body{background:white;color:black}.no-print,header,.grid,button{display:none!important}.panel{border:1px solid #aaa;background:white;color:black}.muted{color:#444}}
+
+/* V10.2 responsive armature schedule */
+.takeoff-table-wrap{width:100%;max-width:100%;overflow-x:auto;margin:10px 0}
+.takeoff-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.takeoff-table th,.takeoff-table td{padding:9px 7px;border-bottom:1px solid #3a3a40;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.takeoff-table th{color:var(--gold2);font-size:12px}
+.takeoff-total{font-weight:800;color:var(--gold2)}
+@media(max-width:560px){
+.takeoff-table,.takeoff-table tbody,.takeoff-table tr,.takeoff-table td{display:block;width:100%}
+.takeoff-table thead{display:none}
+.takeoff-table tr{padding:9px 0;border-bottom:1px solid #45454c}
+.takeoff-table td{display:grid;grid-template-columns:minmax(112px,42%) minmax(0,1fr);gap:8px;padding:5px 2px;border:0}
+.takeoff-table td:before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:700}
+.takeoff-table tr.total-row td{display:block;text-align:left;padding:7px 2px}
+.takeoff-table tr.total-row td:before{content:none}
+}
+
 </style></head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V10.1</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
+<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V10.2</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
 <main>
 <section class="hero"><h2>Gestion de projets & calculs</h2><p>V10.2 : quantitatif détaillé du poteau, bordereau et export pour poteaux en béton armé. Les résultats ne sont pas un dimensionnement structurel.</p></section>
 <section class="panel no-print" id="activePanel"><h3>📁 Projet actif</h3><div class="active-banner" id="activeBanner">Aucun projet sélectionné</div><div class="row"><div class="field"><label>Choisir un projet</label><select id="activeProject" onchange="selectProject(this.value)"><option value="">— Sélectionner —</option></select></div><div class="field"><label>État</label><input id="activeInfo" readonly value="Aucun projet sélectionné"></div></div><button class="secondary" onclick="show('projects')">Gérer les projets</button></section>
@@ -99,7 +116,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <section id="quote" class="panel hidden"><h3>💰 Devis estimatif (<span id="currencyTitle">MAD</span>)</h3><div class="row"><div class="field"><label>Béton (prix / m³)</label><input id="priceC" type="number" value="1100"></div><div class="field"><label>Coffrage (prix / m²)</label><input id="priceF" type="number" value="120"></div><div class="field"><label>Acier (prix / kg)</label><input id="priceS" type="number" value="12"></div><div class="field"><label>Volume béton (m³)</label><input id="qtyC" type="number" value="1"></div><div class="field"><label>Coffrage (m²)</label><input id="qtyF" type="number" value="10"></div><div class="field"><label>Acier (kg)</label><input id="qtyS" type="number" value="100"></div></div><button onclick="calcQuote()">Calculer et enregistrer</button><div id="quoteResult" class="result hidden"></div></section>
 <section id="report" class="panel hidden"><h3>📄 Rapport du projet</h3><div id="reportTitle" class="muted">Sélectionnez un projet pour consulter ses résultats.</div><div id="reportContent" class="list"></div><button class="no-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary no-print" onclick="exportBackup()">Exporter sauvegarde JSON</button></section>
 <div class="notice">MAROUA BET est un outil d'aide et de pré-étude. Les résultats ne constituent pas des plans d'exécution ni une validation réglementaire. Les vérifications complètes et la validation par un ingénieur qualifié sont indispensables avant toute construction. Le choix Maroc / France règle le profil et la devise, mais ne certifie pas la conformité aux normes locales.</div>
-</main><footer>MAROUA BET · V10.1 · Prototype de calcul préliminaire — validation par ingénieur qualifié obligatoire avant utilisation réelle.</footer>
+</main><footer>MAROUA BET · V10.2 · Prototype de calcul préliminaire — validation par ingénieur qualifié obligatoire avant utilisation réelle.</footer>
 <script>
 const keys=['projects','concrete','slab','beam','poteau','ferraillage','metre','quote','report'];
 let activeId=localStorage.getItem('mb_active')||'';
@@ -215,14 +232,31 @@ function calcRebar(){
 
 let lastColumnTakeoff=null;
 function exportColumnCSV(){if(!lastColumnTakeoff)return alert('Calculez d’abord le quantitatif du poteau.');const d=lastColumnTakeoff;const rows=[['MAROUA BET V10.2 — Bordereau poteau'],['Repère',d.mark],['Section (cm)',d.b+' x '+d.h],['Hauteur (m)',d.height],['Nombre de poteaux',d.count],['Poste','Diamètre (mm)','Quantité','Longueur totale (m)','Masse indicative (kg)'],['Barres longitudinales',d.barDia,d.bars*d.count,d.longTotal.toFixed(3),d.longMass.toFixed(3)],['Cadres',d.tieDia,d.nTies*d.count,d.tieTotal.toFixed(3),d.tieMass.toFixed(3)],['TOTAL','','','',(d.totalMass).toFixed(3)],['Béton (m3)','','','',d.volume.toFixed(3)],['Note','Quantitatif indicatif uniquement — validation ingénieur requise']];const csv=rows.map(r=>r.map(v=>'+String(v??).replace(/"/g,)+').join(';')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MAROUA-BET-Bordereau-'+d.mark+'.csv';a.click();URL.revokeObjectURL(url)}
-function printColumn(){if(!lastColumnTakeoff)return alert('Calculez d’abord le quantitatif du poteau.');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres contextuelles pour imprimer.');w.document.write('<html lang="fr"><head><title>MAROUA BET — Poteau</title><style>body{font:14px Arial;padding:24px;color:#222}h2{color:#8a6820}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:8px;text-align:left}.note{margin-top:18px;font-size:12px}</style></head><body><h2>MAROUA BET V10.2 — Bordereau Poteau</h2>'+document.getElementById('columnResult').innerHTML+'</body></html>');w.document.close();w.focus();w.print()}
+function printColumn(){if(!lastColumnTakeoff)return alert('Calculez d’abord le quantitatif du poteau.');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres contextuelles pour imprimer.');w.document.write('<html lang="fr"><head><title>MAROUA BET — Poteau</title><style>body{font:14px Arial;padding:24px;color:#222}h2{color:#8a6820}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:8px;text-align:left}.note{margin-top:18px;font-size:12px}
+/* V10.2 responsive armature schedule */
+.takeoff-table-wrap{width:100%;max-width:100%;overflow-x:auto;margin:10px 0}
+.takeoff-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.takeoff-table th,.takeoff-table td{padding:9px 7px;border-bottom:1px solid #3a3a40;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.takeoff-table th{color:var(--gold2);font-size:12px}
+.takeoff-total{font-weight:800;color:var(--gold2)}
+@media(max-width:560px){
+.takeoff-table,.takeoff-table tbody,.takeoff-table tr,.takeoff-table td{display:block;width:100%}
+.takeoff-table thead{display:none}
+.takeoff-table tr{padding:9px 0;border-bottom:1px solid #45454c}
+.takeoff-table td{display:grid;grid-template-columns:minmax(112px,42%) minmax(0,1fr);gap:8px;padding:5px 2px;border:0}
+.takeoff-table td:before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:700}
+.takeoff-table tr.total-row td{display:block;text-align:left;padding:7px 2px}
+.takeoff-table tr.total-row td:before{content:none}
+}
+
+</style></head><body><h2>MAROUA BET V10.2 — Bordereau Poteau</h2>'+document.getElementById('columnResult').innerHTML+'</body></html>');w.document.close();w.focus();w.print()}
 function calcColumnTakeoff(){
  const mark=$('cMark').value.trim()||'Poteau',b=num('cB'),h=num('cH'),height=num('cHeight'),count=num('cCount'),cover=num('cCover'),bars=num('cBars'),barDia=Number($('cBarDia').value),barLen=num('cBarLen'),tieDia=Number($('cTieDia').value),spacing=num('cTieSpacing'),tieLen=num('cTieLen');
  if(![b,h,height,count,cover,bars,barLen,spacing,tieLen].every(Number.isFinite)||b<=0||h<=0||height<=0||count<=0||!Number.isInteger(count)||cover<0||bars<4||!Number.isInteger(bars)||barLen<=0||spacing<=0||tieLen<=0)return alert('Vérifiez les dimensions, nombres et longueurs.');
  const volume=(b/100)*(h/100)*height*count,nTies=Math.floor(height*100/spacing)+1,longTotal=bars*barLen*count,tieTotal=nTies*tieLen*count,longKgM=barDia*barDia/162,tieKgM=tieDia*tieDia/162,longMass=longTotal*longKgM,tieMass=tieTotal*tieKgM,totalMass=longMass+tieMass;
  lastColumnTakeoff={mark,b,h,height,count,bars,barDia,barLen,tieDia,spacing,tieLen,nTies,volume,longTotal,tieTotal,longMass,tieMass,totalMass};
  const f=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
- const html=`<b>Quantitatif géométrique détaillé — ${esc(mark)}</b><hr><b>Géométrie</b><br>Section : ${f(b)} × ${f(h)} cm<br>Hauteur : ${f(height)} m<br>Nombre : ${count}<br>Volume béton total : <b>${f(volume)} m³</b><hr><b>Bordereau des armatures</b><table style="width:100%;border-collapse:collapse;text-align:left"><tr><th>Poste</th><th>Diamètre</th><th>Quantité totale</th><th>Longueur totale</th><th>Masse indicative</th></tr><tr><td>Barres longitudinales</td><td>HA${barDia}</td><td>${bars*count}</td><td>${f(longTotal)} m</td><td>${f(longMass)} kg</td></tr><tr><td>Cadres</td><td>HA${tieDia}</td><td>${nTies*count}</td><td>${f(tieTotal)} m</td><td>${f(tieMass)} kg</td></tr><tr><th colspan="4">Masse totale indicative</th><th>${f(totalMass)} kg</th></tr></table><hr><b>Détail de calcul du métré</b><br>Longueur développée par barre : ${f(barLen)} m<br>Espacement saisi des cadres : ${f(spacing)} cm<br>Nombre géométrique estimé : ${nTies} cadre(s) par poteau<br>Longueur développée par cadre : ${f(tieLen)} m<br><div class="notice">Les longueurs développées, le nombre et l’espacement des cadres sont des données de métré saisies/estimées, pas des prescriptions de conception. Le nombre utilise floor(hauteur/espacement)+1 et ne définit pas les zones de confinement. Aucun contrôle de résistance, stabilité, élancement, effets du second ordre, interaction effort normal-moment, ancrage, recouvrement ou séisme n’est effectué. Ne pas utiliser pour l’exécution sans plans et validation d’un ingénieur structure.</div>`;
+ const html=`<b>Quantitatif géométrique détaillé — ${esc(mark)}</b><hr><b>Géométrie</b><br>Section : ${f(b)} × ${f(h)} cm<br>Hauteur : ${f(height)} m<br>Nombre : ${count}<br>Volume béton total : <b>${f(volume)} m³</b><hr><b>Bordereau des armatures</b><div class="takeoff-table-wrap"><table class="takeoff-table"><thead><tr><th>Poste</th><th>Diamètre</th><th>Quantité totale</th><th>Longueur totale</th><th>Masse indicative</th></tr></thead><tbody><tr><td data-label="Poste">Barres longitudinales</td><td data-label="Diamètre">HA${barDia}</td><td data-label="Quantité totale">${bars*count}</td><td data-label="Longueur totale">${f(longTotal)} m</td><td data-label="Masse indicative">${f(longMass)} kg</td></tr><tr><td data-label="Poste">Cadres</td><td data-label="Diamètre">HA${tieDia}</td><td data-label="Quantité totale">${nTies*count}</td><td data-label="Longueur totale">${f(tieTotal)} m</td><td data-label="Masse indicative">${f(tieMass)} kg</td></tr><tr class="total-row"><td colspan="4"><b>Masse totale indicative</b></td><td class="takeoff-total">${f(totalMass)} kg</td></tr></tbody></table></div><hr><b>Détail de calcul du métré</b><br>Longueur développée par barre : ${f(barLen)} m<br>Espacement saisi des cadres : ${f(spacing)} cm<br>Nombre géométrique estimé : ${nTies} cadre(s) par poteau<br>Longueur développée par cadre : ${f(tieLen)} m<br><div class="notice">Les longueurs développées, le nombre et l’espacement des cadres sont des données de métré saisies/estimées, pas des prescriptions de conception. Le nombre utilise floor(hauteur/espacement)+1 et ne définit pas les zones de confinement. Aucun contrôle de résistance, stabilité, élancement, effets du second ordre, interaction effort normal-moment, ancrage, recouvrement ou séisme n’est effectué. Ne pas utiliser pour l’exécution sans plans et validation d’un ingénieur structure.</div>`;
  result('columnResult',html,'Poteau — quantitatif géométrique '+mark);
 }
 
