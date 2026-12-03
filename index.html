@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d"><meta name="description" content="MAROUA BET - gestion de projets, calculs préliminaires et quantitatif Poutre PRO">
-<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V10.4 FONDATIONS</title>
+<link rel="manifest" href="manifest.webmanifest"><title>MAROUA BET — V10.6 RADIER</title>
 <style>
 :root{--bg:#0b0b0d;--panel:#151519;--gold:#d8b45a;--gold2:#f1d58b;--txt:#f4f1e8;--muted:#aaa6a0;--line:#34343b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#302719 0,transparent 32%),var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
@@ -33,9 +33,9 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 
 </style></head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V10.5</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
+<header><div class="top"><div class="brand"><div class="logo">MB</div><div><h1>MAROUA BET</h1><small>BUILDING CALCULATION STUDIO · V10.6</small></div></div><span class="tag">PROJECT MANAGER</span></div></header>
 <main>
-<section class="hero"><h2>Gestion de projets & calculs</h2><p>V10.5 : quantitatif géométrique des semelles isolées et filantes. Les résultats ne sont pas un dimensionnement structurel.</p></section>
+<section class="hero"><h2>Gestion de projets & calculs</h2><p>V10.6 : quantitatif géométrique des fondations — semelles isolées, filantes et radier. Les résultats ne sont pas un dimensionnement structurel.</p></section>
 <section class="panel no-print" id="activePanel"><h3>📁 Projet actif</h3><div class="active-banner" id="activeBanner">Aucun projet sélectionné</div><div class="row"><div class="field"><label>Choisir un projet</label><select id="activeProject" onchange="selectProject(this.value)"><option value="">— Sélectionner —</option></select></div><div class="field"><label>État</label><input id="activeInfo" readonly value="Aucun projet sélectionné"></div></div><button class="secondary" onclick="show('projects')">Gérer les projets</button></section>
 <div class="grid no-print">
 <button class="tile" onclick="show('projects')"><b>📁 Projets</b><span>Créer, ouvrir, supprimer</span></button>
@@ -46,6 +46,7 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <button class="tile" onclick="show('ferraillage')"><b>▥ Ferraillage</b><span>Longueurs, quantités et poids d’acier</span></button>
 <button class="tile" onclick="show('fondations')"><b>▰ Fondations — Semelles</b><span>Semelle isolée et semelle filante</span></button>
 <button class="tile" onclick="show('semellefilante')"><b>▰ Semelle filante</b><span>Quantitatif béton, fouille et coffrage</span></button>
+<button class="tile" onclick="show('radier')"><b>▰ Radier</b><span>Quantitatif béton, fouille et coffrage</span></button>
 <button class="tile" onclick="show('metre')"><b>📐 Métré</b><span>Béton, coffrage, acier</span></button>
 <button class="tile" onclick="show('quote')"><b>💰 Devis</b><span>Estimation MAD / EUR</span></button>
 <button class="tile" onclick="show('report')"><b>📄 Rapport</b><span>Historique du projet / PDF</span></button>
@@ -135,6 +136,21 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 </div><button onclick="calcStripFooting()">Calculer et enregistrer</button> <button class="secondary" onclick="exportStripCSV()">Exporter CSV</button> <button class="secondary" onclick="printStrip()">Imprimer / PDF</button>
 <div id="stripResult" class="result hidden"></div>
 <div class="notice">Hypothèses de métré : chaque tronçon est traité comme un volume rectangulaire indépendant ; la fouille et le béton de propreté incluent le jeu de travail aux deux extrémités et sur les deux côtés ; le coffrage couvre uniquement les deux faces longitudinales (2 × L × H) ; le remblai théorique = fouille − béton de semelle − béton de propreté. Les talus, blindages, recouvrements aux intersections, venues d’eau, foisonnement et pertes ne sont pas pris en compte.</div></section>
+<section id="radier" class="panel hidden"><h3>▰ Fondations — Radier V10.6</h3>
+<div class="notice"><b>Quantitatif géométrique uniquement :</b> cette fiche estime les volumes de béton, de fouille, de béton de propreté, le coffrage périphérique et le remblai théorique. Elle ne dimensionne pas le radier et ne vérifie ni la portance du sol, ni le poinçonnement, ni le cisaillement, ni les tassements, ni le ferraillage. Les dimensions doivent provenir d'une étude géotechnique et de plans validés par un ingénieur.</div>
+<h4>1. Dimensions du radier</h4><div class="row">
+<div class="field"><label>Repère</label><input id="rdMark" value="R1"></div>
+<div class="field"><label>Nombre de radiers identiques</label><input id="rdCount" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label>Longueur L (m)</label><input id="rdL" type="number" min="0.01" step=".01" value="10"></div>
+<div class="field"><label>Largeur B (m)</label><input id="rdB" type="number" min="0.01" step=".01" value="8"></div>
+<div class="field"><label>Épaisseur H (m)</label><input id="rdH" type="number" min="0.01" step=".01" value=".35"></div>
+</div><h4>2. Fouille et béton de propreté</h4><div class="row">
+<div class="field"><label>Profondeur de fouille (m)</label><input id="rdDepth" type="number" min="0.01" step=".01" value=".80"></div>
+<div class="field"><label>Jeu de travail par côté (m)</label><input id="rdClear" type="number" min="0" step=".05" value=".50"></div>
+<div class="field"><label>Épaisseur béton de propreté (m)</label><input id="rdBlinding" type="number" min="0" step=".01" value=".05"></div>
+</div><button onclick="calcRaft()">Calculer et enregistrer</button> <button class="secondary" onclick="exportRaftCSV()">Exporter CSV</button> <button class="secondary" onclick="printRaft()">Imprimer / PDF</button>
+<div id="raftResult" class="result hidden"></div>
+<div class="notice">Hypothèses de métré : fouille rectangulaire verticale avec jeu de travail sur les quatre côtés ; béton de propreté couvrant le fond de fouille élargi ; coffrage calculé sur le périmètre vertical du radier (2 × (L + B) × H) ; remblai théorique = fouille − béton du radier − béton de propreté. Les talus, blindages, surlargeurs supplémentaires, venues d’eau, foisonnement, pertes, réservations, épaississements, longrines et contraintes de chantier ne sont pas pris en compte. Le coffrage réel peut être nul ou différent selon le mode de coulage.</div></section>
 <section id="ferraillage" class="panel hidden"><h3>▥ Ferraillage — quantitatif des armatures V10.0</h3>
 <div class="notice"><b>Mode quantitatif uniquement :</b> saisissez les diamètres, longueurs, nombres et espacements provenant d’un plan de ferraillage validé. Cet outil calcule les quantités et masses estimatives ; il ne dimensionne pas les armatures et ne vérifie ni la résistance, ni l’ancrage, ni le confinement, ni les règles sismiques. Ne pas utiliser pour concevoir ou exécuter une structure.</div>
 <div class="row">
@@ -159,9 +175,9 @@ footer{text-align:center;color:#777;padding:24px;font-size:12px}@media(min-width
 <section id="quote" class="panel hidden"><h3>💰 Devis estimatif (<span id="currencyTitle">MAD</span>)</h3><div class="row"><div class="field"><label>Béton (prix / m³)</label><input id="priceC" type="number" value="1100"></div><div class="field"><label>Coffrage (prix / m²)</label><input id="priceF" type="number" value="120"></div><div class="field"><label>Acier (prix / kg)</label><input id="priceS" type="number" value="12"></div><div class="field"><label>Volume béton (m³)</label><input id="qtyC" type="number" value="1"></div><div class="field"><label>Coffrage (m²)</label><input id="qtyF" type="number" value="10"></div><div class="field"><label>Acier (kg)</label><input id="qtyS" type="number" value="100"></div></div><button onclick="calcQuote()">Calculer et enregistrer</button><div id="quoteResult" class="result hidden"></div></section>
 <section id="report" class="panel hidden"><h3>📄 Rapport du projet</h3><div id="reportTitle" class="muted">Sélectionnez un projet pour consulter ses résultats.</div><div id="reportContent" class="list"></div><button class="no-print" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button class="secondary no-print" onclick="exportBackup()">Exporter sauvegarde JSON</button></section>
 <div class="notice">MAROUA BET est un outil d'aide et de pré-étude. Les résultats ne constituent pas des plans d'exécution ni une validation réglementaire. Les vérifications complètes et la validation par un ingénieur qualifié sont indispensables avant toute construction. Le choix Maroc / France règle le profil et la devise, mais ne certifie pas la conformité aux normes locales.</div>
-</main><footer>MAROUA BET · V10.5 · Prototype de calcul préliminaire — validation par ingénieur qualifié obligatoire avant utilisation réelle.</footer>
+</main><footer>MAROUA BET · V10.6 · Prototype de calcul préliminaire — validation par ingénieur qualifié obligatoire avant utilisation réelle.</footer>
 <script>
-const keys=['projects','concrete','slab','beam','poteau','ferraillage','fondations','semellefilante','metre','quote','report'];
+const keys=['projects','concrete','slab','beam','poteau','ferraillage','fondations','semellefilante','radier','metre','quote','report'];
 let activeId=localStorage.getItem('mb_active')||'';
 const $=id=>document.getElementById(id),num=id=>Number($(id).value),fmt=n=>Number(n).toLocaleString('fr-FR',{maximumFractionDigits:2});
 function db(){try{const x=JSON.parse(localStorage.getItem('mb_v3_projects')||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
@@ -330,6 +346,21 @@ function calcStripFooting(){
 }
 function exportStripCSV(){if(!lastStrip)return alert('Calculez d’abord le quantitatif de la semelle filante.');const d=lastStrip;const rows=[['MAROUA BET V10.5 — Semelle filante'],['Repère',d.mark],['Nombre de tronçons',d.count],['Dimensions L×B×H (m)',`${d.L} x ${d.B} x ${d.H}`],['Fouille (m3)',d.excavation.toFixed(3)],['Béton semelle (m3)',d.concrete.toFixed(3)],['Béton propreté (m3)',d.blindingVol.toFixed(3)],['Coffrage longitudinal (m2)',d.formwork.toFixed(3)],['Remblai théorique (m3)',d.backfill.toFixed(3)],['Note','Quantitatif géométrique uniquement — validation ingénieur requise']];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MAROUA-BET-Semelle-filante-'+d.mark+'.csv';a.click();URL.revokeObjectURL(url)}
 function printStrip(){if(!lastStrip)return alert('Calculez d’abord le quantitatif de la semelle filante.');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres contextuelles pour imprimer.');w.document.write('<html lang="fr"><head><title>MAROUA BET — Semelle filante</title><style>body{font:14px Arial;padding:24px;color:#222}h2{color:#8a6820}</style></head><body><h2>MAROUA BET V10.5 — Semelle filante</h2>'+document.getElementById('stripResult').innerHTML+'</body></html>');w.document.close();w.focus();w.print()}
+let lastRaft=null;
+function calcRaft(){
+ const mark=$('rdMark').value.trim()||'R',count=num('rdCount'),L=num('rdL'),B=num('rdB'),H=num('rdH'),depth=num('rdDepth'),clearance=num('rdClear'),blinding=num('rdBlinding');
+ if(![count,L,B,H,depth,clearance,blinding].every(Number.isFinite)||!Number.isInteger(count)||count<1||L<=0||B<=0||H<=0||depth<=0||clearance<0||blinding<0||blinding>=depth)return alert('Vérifiez les dimensions, le nombre et les épaisseurs.');
+ if(depth<H+blinding)return alert('La profondeur de fouille doit être au moins égale à l’épaisseur du radier et du béton de propreté.');
+ const excavation=(L+2*clearance)*(B+2*clearance)*depth*count;
+ const concrete=L*B*H*count,blindingVol=(L+2*clearance)*(B+2*clearance)*blinding*count;
+ const formwork=2*(L+B)*H*count,backfill=Math.max(0,excavation-concrete-blindingVol);
+ lastRaft={mark,count,L,B,H,depth,clearance,blinding,excavation,concrete,blindingVol,formwork,backfill};
+ const f=n=>Number(n).toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3});
+ const html=`<b>Quantitatif préliminaire — Radier ${esc(mark)}</b><hr><b>Dimensions</b><br>${f(L)} × ${f(B)} × ${f(H)} m<br>Nombre : ${count}<hr><b>Quantités totales</b><br>Fouille théorique : <b>${f(excavation)} m³</b><br>Béton de radier : <b>${f(concrete)} m³</b><br>Béton de propreté : <b>${f(blindingVol)} m³</b><br>Coffrage périphérique : <b>${f(formwork)} m²</b><br>Remblai théorique : <b>${f(backfill)} m³</b><hr><small>Fouille avec jeu de ${f(clearance)} m par côté et profondeur ${f(depth)} m. Le béton de propreté couvre le fond de fouille élargi.</small><div class="notice"><b>Limites :</b> estimation de quantités uniquement. Ce résultat ne valide ni les dimensions ni la sécurité du radier. Étude géotechnique et validation par ingénieur structure obligatoires.</div>`;
+ result('raftResult',html,'Fondations — quantitatif radier '+mark);
+}
+function exportRaftCSV(){if(!lastRaft)return alert('Calculez d’abord le quantitatif du radier.');const d=lastRaft;const rows=[['MAROUA BET V10.6 — Radier'],['Repère',d.mark],['Nombre',d.count],['Dimensions L×B×H (m)',`${d.L} x ${d.B} x ${d.H}`],['Fouille (m3)',d.excavation.toFixed(3)],['Béton radier (m3)',d.concrete.toFixed(3)],['Béton propreté (m3)',d.blindingVol.toFixed(3)],['Coffrage périphérique (m2)',d.formwork.toFixed(3)],['Remblai théorique (m3)',d.backfill.toFixed(3)],['Note','Quantitatif géométrique uniquement — validation ingénieur requise']];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MAROUA-BET-Radier-'+d.mark+'.csv';a.click();URL.revokeObjectURL(url)}
+function printRaft(){if(!lastRaft)return alert('Calculez d’abord le quantitatif du radier.');const w=window.open('','_blank');if(!w)return alert('Autorisez les fenêtres contextuelles pour imprimer.');w.document.write('<html lang="fr"><head><title>MAROUA BET — Radier</title><style>body{font:14px Arial;padding:24px;color:#222}h2{color:#8a6820}</style></head><body><h2>MAROUA BET V10.6 — Radier</h2>'+document.getElementById('raftResult').innerHTML+'</body></html>');w.document.close();w.focus();w.print()}
 function calcMetre(){let v=num('mv'),f=num('mf'),s=num('ms'),loss=num('mloss');if([v,f,s,loss].some(x=>x<0))return alert('Valeurs négatives interdites.');result('metreResult',`Béton avec pertes : <b>${fmt(v*(1+loss/100))} m³</b><br>Coffrage : <b>${fmt(f)} m²</b><br>Acier : <b>${fmt(s)} kg</b>`,'Métré')}
 function calcQuote(){let c=num('priceC')*num('qtyC'),f=num('priceF')*num('qtyF'),s=num('priceS')*num('qtyS'),t=c+f+s,cur=currency();result('quoteResult',`Béton : ${fmt(c)} ${cur}<br>Coffrage : ${fmt(f)} ${cur}<br>Acier : ${fmt(s)} ${cur}<hr>Total estimatif : <span class="big">${fmt(t)} ${cur}</span>`,'Devis estimatif ('+cur+')')}
 function renderReport(){let p=current();$('reportTitle').textContent=p?`${p.name} · ${p.city||'Ville non renseignée'} · Client : ${p.client||'—'} · Pays : ${p.country==='FR'?'France':p.country==='MA'?'Maroc':'—'} · Devise : ${p.currency||'MAD'} · ${(p.records||[]).length} résultat(s)`:'Sélectionnez un projet pour consulter ses résultats.';$('reportContent').innerHTML=p?((p.records||[]).length?p.records.map(r=>`<div class="project"><div><b>${esc(r.title)}</b><br><small>${esc(r.at)}</small><div>${r.html}</div></div></div>`).join(''):'<p class="muted">Aucun calcul enregistré dans ce projet.</p>'):'<p class="muted">Aucun projet sélectionné.</p>'}
