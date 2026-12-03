@@ -1,13 +1,16 @@
-MAROUA BET V10.3 — POUTRE PRO
-Installation:
-1. Extraire le dossier.
-2. Ouvrir index.html dans votre environnement d'hébergement/local compatible.
-3. Conserver une copie de la V10.2 avant tout remplacement.
-Nouveautés:
-- Quantitatif géométrique des poutres: volume béton, barres longitudinales, étriers et masses indicatives.
-- Les entrées de métré sont séparées des données de pré-estimation structurelle.
-Limites:
-- Les formules de pré-estimation structurelle héritées ne constituent pas un dimensionnement réglementaire.
-- Aucun calcul de résistance au cisaillement, flèche, fissuration, ancrage, recouvrement, feu ou séisme n'est validé.
-- Les longueurs et espacements des armatures sont des entrées de métré, pas des prescriptions.
-- Faire vérifier toute conception par un ingénieur structure qualifié avant exécution.
+MAROUA BET V10.8 — DEVIS & ÉCONOMIE PROFESSIONNEL
+
+Installation / mise à jour :
+1. Décompresser le ZIP dans un nouveau dossier.
+2. Ouvrir index.html dans le navigateur.
+3. Ouvrir la rubrique « Devis ».
+
+Nouveautés V10.8 :
+- Devis multi-postes avec désignation, unité, quantité et prix unitaire.
+- Import des postes du dernier métré calculé (dans la même session).
+- Remise globale et TVA configurables.
+- Calcul du brut HT, remise, net HT, TVA et total TTC estimatif.
+- Export CSV et impression / PDF.
+
+Les prix unitaires, taux de TVA et conditions doivent être vérifiés par l'utilisateur selon le projet et la réglementation applicable. Cette application fournit des estimations et ne constitue pas une offre commerciale, un conseil fiscal ou un engagement contractuel.
+Les modules structurels et de fondations restent des outils de pré-étude et doivent être validés par des professionnels qualifiés avant toute construction.
