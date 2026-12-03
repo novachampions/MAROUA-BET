@@ -1,8 +1,13 @@
-MAROUA BET V10.2 — POTEAU PRO
-
-Base : V10.1.
-Ameliorations : bordereau detaille des armatures longitudinales et cadres, affichage des volumes et masses a 3 decimales, export CSV du bordereau et impression / PDF du quantitatif Poteau.
-
-Mise a jour : sauvegardez les donnees JSON, conservez V10.1, puis remplacez les fichiers sur l'hebergement. Rechargez le site et verifiez la nouvelle version.
-
-Limites : outil de quantitatif uniquement. Il ne dimensionne pas les poteaux et ne verifie ni resistance, stabilite, flambement, interaction N-M, ancrage, recouvrement ou exigences sismiques. Les entrees doivent provenir de plans valides. Validation par un ingenieur structure obligatoire avant toute utilisation reelle. Donnees locales sur l'appareil ; exportez regulierement une sauvegarde JSON.
+MAROUA BET V10.3 — POUTRE PRO
+Installation:
+1. Extraire le dossier.
+2. Ouvrir index.html dans votre environnement d'hébergement/local compatible.
+3. Conserver une copie de la V10.2 avant tout remplacement.
+Nouveautés:
+- Quantitatif géométrique des poutres: volume béton, barres longitudinales, étriers et masses indicatives.
+- Les entrées de métré sont séparées des données de pré-estimation structurelle.
+Limites:
+- Les formules de pré-estimation structurelle héritées ne constituent pas un dimensionnement réglementaire.
+- Aucun calcul de résistance au cisaillement, flèche, fissuration, ancrage, recouvrement, feu ou séisme n'est validé.
+- Les longueurs et espacements des armatures sont des entrées de métré, pas des prescriptions.
+- Faire vérifier toute conception par un ingénieur structure qualifié avant exécution.
